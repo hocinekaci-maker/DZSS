@@ -1,0 +1,326 @@
+\documentclass[10pt,a4paper]{article}
+
+% ==================================================
+% PACKAGES
+% ==================================================
+\usepackage[margin=0pt]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{calc,shadows.blur}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[default]{lato}
+\usepackage{fontawesome5}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+
+% ==================================================
+% COLORS
+% ==================================================
+\definecolor{pagebg}{HTML}{ECEBEA}
+\definecolor{cardbg}{HTML}{FAF9F8}
+\definecolor{ink}{HTML}{171717}
+\definecolor{muted}{HTML}{5E5E5E}
+\definecolor{linec}{HTML}{3B3B3B}
+\definecolor{photobg}{HTML}{E8ECEC}
+\definecolor{accent}{HTML}{147FB6}
+
+% ==================================================
+% TYPOGRAPHY
+% ==================================================
+\newcommand{\sectiontitle}[1]{{\fontsize{12.4}{13.2}\selectfont\bfseries #1}}
+\newcommand{\smalltitle}[1]{{\fontsize{9.15}{10.1}\selectfont\bfseries #1}}
+\newcommand{\bodytext}{\fontsize{8.35}{9.7}\selectfont\color{ink}}
+\newcommand{\mutedtext}{\fontsize{8.15}{9.45}\selectfont\color{muted}}
+\newcommand{\rightbody}{\fontsize{8.15}{9.45}\selectfont\color{ink}}
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+
+% ==================================================
+% BACKGROUND AND CARDS (A4)
+% ==================================================
+\fill[pagebg] (current page.south west) rectangle (current page.north east);
+
+\tikzset{card/.style={
+    fill=cardbg,
+    rounded corners=3.2mm,
+    blur shadow={shadow blur steps=5,shadow xshift=0pt,
+    shadow yshift=-0.7pt,shadow opacity=.09}
+}}
+
+% Left column cards
+\path[card] ($(current page.north west)+(8.5mm,-7mm)$) rectangle ++(120.5mm,-36.5mm);
+\path[card] ($(current page.north west)+(8.5mm,-47.2mm)$) rectangle ++(120.5mm,-14.8mm);
+\path[card] ($(current page.north west)+(8.5mm,-66.0mm)$) rectangle ++(120.5mm,-31.8mm);
+\path[card] ($(current page.north west)+(8.5mm,-102.4mm)$) rectangle ++(120.5mm,-120.8mm);
+\path[card] ($(current page.north west)+(8.5mm,-228.0mm)$) rectangle ++(120.5mm,-61.5mm);
+
+% Right column cards
+\path[card] ($(current page.north west)+(133.5mm,-7mm)$) rectangle ++(68.0mm,-25.2mm);
+\path[card] ($(current page.north west)+(133.5mm,-36.2mm)$) rectangle ++(68.0mm,-81.0mm);
+\path[card] ($(current page.north west)+(133.5mm,-121.2mm)$) rectangle ++(68.0mm,-79.5mm);
+\path[card] ($(current page.north west)+(133.5mm,-204.7mm)$) rectangle ++(68.0mm,-47.2mm);
+\path[card] ($(current page.north west)+(133.5mm,-255.9mm)$) rectangle ++(68.0mm,-33.6mm);
+
+% ==================================================
+% PHOTO
+% Keep photo.jpg in the same Overleaf project as main.tex.
+% ==================================================
+\path[fill=photobg,rounded corners=2.0mm]
+  ($(current page.north west)+(12.8mm,-11.0mm)$) rectangle ++(25.0mm,-28.5mm);
+
+\node[anchor=north west,inner sep=0pt] at
+  ($(current page.north west)+(13.3mm,-11.4mm)$) {%
+    \IfFileExists{photo.jpg}{
+      \includegraphics[width=24.0mm,height=27.7mm,keepaspectratio]{photo.jpg}
+    }{
+      \parbox[c][27.7mm][c]{24.0mm}{\centering\fontsize{7}{8}\selectfont Photo}
+    }
+  };
+
+% ==================================================
+% IDENTITY
+% ==================================================
+\node[anchor=north west,text width=82mm,inner sep=0pt] at
+  ($(current page.north west)+(42.8mm,-13.0mm)$) {%
+    {\fontsize{17}{19}\selectfont\bfseries KACI HOCINE}\par
+    \vspace{1.8mm}
+    {\fontsize{10.2}{12}\selectfont
+      Étudiant en Master 1 -- Ingénierie des Systèmes d'Information}\par
+    {\fontsize{8.8}{10.4}\selectfont
+      Informatique -- Génie logiciel -- Développement d'applications}
+  };
+
+% ==================================================
+% CONTACT INFORMATION
+% ==================================================
+\node[anchor=north west,text width=112mm,inner sep=0pt] at
+  ($(current page.north west)+(13.6mm,-52.4mm)$) {%
+    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X
+                                    >{\raggedright\arraybackslash}X@{}}
+      {\fontsize{7.35}{9}\selectfont
+        \faEnvelope\hspace{1.2mm}\href{mailto:kacihocine540@gmail.com}{kacihocine540@gmail.com}} &
+      {\fontsize{7.35}{9}\selectfont
+        \faMobileAlt\hspace{1.0mm}+213 6 64 48 34 99} \\[2.1mm]
+      {\fontsize{7.35}{9}\selectfont
+        \faMapMarkerAlt\hspace{1.2mm}Boghni, Tizi Ouzou} &
+      {\fontsize{7.35}{9}\selectfont
+        \faLinkedin\hspace{1.0mm}\href{https://linkedin.com/in/hocine-kaci}{linkedin.com/in/hocine-kaci}}
+    \end{tabularx}
+  };
+
+% ==================================================
+% PROFILE
+% ==================================================
+\node[anchor=north west,text width=111.5mm,inner sep=0pt] at
+  ($(current page.north west)+(12.6mm,-70.3mm)$) {%
+    \sectiontitle{Présentation}\par\vspace{3.3mm}
+    \bodytext
+    Titulaire d'une licence en systèmes informatiques et actuellement
+    étudiant en Master 1 en Ingénierie des Systèmes d'Information à
+    l'Université Mouloud Mammeri de Tizi Ouzou. Je m'intéresse
+    particulièrement au génie logiciel, à la conception et au
+    développement d'applications informatiques.
+  };
+
+% ==================================================
+% ACADEMIC PROJECTS
+% ==================================================
+\node[anchor=north west,text width=111.5mm,inner sep=0pt] at
+  ($(current page.north west)+(12.6mm,-106.4mm)$) {%
+    \sectiontitle{Projets académiques}
+  };
+
+% Timeline
+\draw[line width=.28pt,linec]
+  ($(current page.north west)+(14.7mm,-116.6mm)$) --
+  ($(current page.north west)+(14.7mm,-217.0mm)$);
+
+\fill[linec] ($(current page.north west)+(14.7mm,-118.4mm)$) circle (1.05mm);
+\fill[linec] ($(current page.north west)+(14.7mm,-176.8mm)$) circle (1.05mm);
+
+% Project 1: end-of-degree project
+\node[anchor=north west,text width=103mm,inner sep=0pt] at
+  ($(current page.north west)+(20.0mm,-114.9mm)$) {%
+    {\color{black!85}\bfseries Projet de fin d'études de Licence -- Chef de projet}\par
+    \vspace{0.7mm}
+    \mutedtext
+    \textbf{Rôle :} organisation, planification et coordination du projet\par
+    \vspace{1.3mm}
+    \bodytext
+    \textbullet\hspace{1.5mm}
+    Organisation du travail et répartition des tâches au sein de l'équipe.\par
+    \vspace{0.6mm}
+    \textbullet\hspace{1.5mm}
+    Suivi de l'avancement des différentes étapes du projet.\par
+    \vspace{0.6mm}
+    \textbullet\hspace{1.5mm}
+    Coordination des membres de l'équipe et attention portée à la qualité du travail.\par
+    \vspace{1.5mm}
+    \smalltitle{Compétences mobilisées}\par
+    \vspace{0.5mm}
+    \bodytext Organisation, planification, communication et travail en équipe.
+    \par
+    \vspace{2.0mm}
+    {\color{black!15}\rule{103mm}{0.25pt}}\par
+    \vspace{1.8mm}
+    {\color{black!85}\bfseries Travaux pratiques universitaires}\par
+    \vspace{0.7mm}
+    \mutedtext Programmation, bases de données, systèmes d'exploitation et réseaux\par
+    \vspace{1.3mm}
+    \bodytext
+    Réalisation de travaux pratiques et d'exercices d'application dans
+    plusieurs domaines de l'informatique, en mobilisant les notions
+    étudiées au cours du cursus universitaire.
+  };
+
+% ==================================================
+% OTHER ACADEMIC WORK
+% ==================================================
+\node[anchor=north west,text width=111.5mm,inner sep=0pt] at
+  ($(current page.north west)+(12.6mm,-232.1mm)$) {%
+    \sectiontitle{Domaines académiques}
+  };
+
+\draw[line width=.28pt,linec]
+  ($(current page.north west)+(14.7mm,-242.4mm)$) --
+  ($(current page.north west)+(14.7mm,-284.8mm)$);
+
+\fill[linec] ($(current page.north west)+(14.7mm,-244.0mm)$) circle (1.05mm);
+\fill[linec] ($(current page.north west)+(14.7mm,-267.0mm)$) circle (1.05mm);
+
+\node[anchor=north west,text width=103mm,inner sep=0pt] at
+  ($(current page.north west)+(20.0mm,-240.7mm)$) {%
+    \smalltitle{Algorithmique et programmation}\par
+    \mutedtext C, Java, Python\par\vspace{1mm}
+    \bodytext Étude des algorithmes, des structures de données,
+    des méthodes de programmation et de la résolution de problèmes.\par
+    \vspace{4.0mm}
+    \smalltitle{Systèmes, réseaux et bases de données}\par
+    \mutedtext Systèmes informatiques -- Réseaux -- SQL / NoSQL\par\vspace{1mm}
+    \bodytext Acquisition de connaissances sur le fonctionnement des
+    systèmes informatiques, les réseaux et la gestion des données.
+  };
+
+% ==================================================
+% RIGHT COLUMN: LANGUAGES
+% ==================================================
+\node[anchor=north west,text width=58mm,inner sep=0pt] at
+  ($(current page.north west)+(137.8mm,-10.8mm)$) {%
+    \sectiontitle{Langues}
+  };
+
+\node[anchor=west,inner sep=0pt] at
+  ($(current page.north west)+(137.8mm,-17.6mm)$)
+  {{\fontsize{7.45}{8.1}\selectfont\bfseries\color{ink}Arabe}};
+
+\node[anchor=east,fill=pagebg,draw=black!8,line width=.20pt,
+      rounded corners=1.15mm,inner xsep=1.45mm,inner ysep=.55mm] at
+  ($(current page.north west)+(198.0mm,-17.6mm)$)
+  {{\fontsize{6.15}{6.7}\selectfont\color{muted}À préciser}};
+
+\node[anchor=west,inner sep=0pt] at
+  ($(current page.north west)+(137.8mm,-22.0mm)$)
+  {{\fontsize{7.45}{8.1}\selectfont\bfseries\color{ink}Français}};
+
+\node[anchor=east,fill=pagebg,draw=black!8,line width=.20pt,
+      rounded corners=1.15mm,inner xsep=1.45mm,inner ysep=.55mm] at
+  ($(current page.north west)+(198.0mm,-22.0mm)$)
+  {{\fontsize{6.15}{6.7}\selectfont\color{muted}À préciser}};
+
+\node[anchor=west,inner sep=0pt] at
+  ($(current page.north west)+(137.8mm,-26.4mm)$)
+  {{\fontsize{7.45}{8.1}\selectfont\bfseries\color{ink}Anglais}};
+
+\node[anchor=east,fill=pagebg,draw=black!8,line width=.20pt,
+      rounded corners=1.15mm,inner xsep=1.45mm,inner ysep=.55mm] at
+  ($(current page.north west)+(198.0mm,-26.4mm)$)
+  {{\fontsize{6.15}{6.7}\selectfont\color{muted}À préciser}};
+
+% ==================================================
+% RIGHT COLUMN: EDUCATION
+% ==================================================
+\node[anchor=north west,text width=58mm,inner sep=0pt] at
+  ($(current page.north west)+(137.8mm,-40.3mm)$) {%
+    \sectiontitle{Diplômes et formations}
+  };
+
+\draw[line width=.28pt,linec]
+  ($(current page.north west)+(139.2mm,-49.2mm)$) --
+  ($(current page.north west)+(139.2mm,-111.8mm)$);
+
+\fill[linec] ($(current page.north west)+(139.2mm,-50.6mm)$) circle (1.0mm);
+\fill[linec] ($(current page.north west)+(139.2mm,-78.0mm)$) circle (1.0mm);
+\fill[linec] ($(current page.north west)+(139.2mm,-99.6mm)$) circle (1.0mm);
+
+\node[anchor=north west,text width=53mm,inner sep=0pt] at
+  ($(current page.north west)+(144.6mm,-47.9mm)$) {%
+    {\fontsize{8.75}{9.6}\selectfont\bfseries Master 1 -- Ingénierie des Systèmes d'Information}\par
+    \mutedtext 2026 -- 2027 (en cours)\par
+    \rightbody Université Mouloud Mammeri de Tizi Ouzou\par
+    \vspace{3.1mm}
+    {\fontsize{8.75}{9.6}\selectfont\bfseries Licence en Informatique}\par
+    \smalltitle Spécialité : Systèmes informatiques\par
+    \mutedtext 2022 -- 2026\par
+    \rightbody Université Mouloud Mammeri de Tizi Ouzou\par
+    \vspace{3.0mm}
+    {\fontsize{8.75}{9.6}\selectfont\bfseries Baccalauréat}\par
+    \mutedtext Sciences expérimentales -- 2021/2022\par
+    \rightbody Lycée Zammoum Mohammed, Boghni
+  };
+
+% ==================================================
+% RIGHT COLUMN: TECHNICAL KNOWLEDGE
+% ==================================================
+\node[anchor=north west,text width=58mm,inner sep=0pt] at
+  ($(current page.north west)+(137.8mm,-125.3mm)$) {%
+    \sectiontitle{Compétences et connaissances}\par\vspace{3.2mm}
+    \rightbody
+    \textbf{Programmation :}\par C, Java, Python\par\vspace{2.1mm}
+    \textbf{Développement web :}\par HTML, CSS, JavaScript\par\vspace{2.1mm}
+    \textbf{Bases de données :}\par SQL, NoSQL\par\vspace{2.1mm}
+    \textbf{Systèmes et outils :}\par Linux, Git, Bash\par\vspace{2.1mm}
+    \textbf{Domaines informatiques :}\par
+    Algorithmique, structures de données, génie logiciel,
+    intelligence artificielle et sécurité informatique.
+  };
+
+% ==================================================
+% RIGHT COLUMN: SOFT SKILLS
+% ==================================================
+\node[anchor=north west,text width=58mm,inner sep=0pt] at
+  ($(current page.north west)+(137.8mm,-208.8mm)$) {%
+    \sectiontitle{Qualités personnelles}\par\vspace{3.4mm}
+    \rightbody
+    Organisation et planification\par\vspace{2.0mm}
+    Coordination\par\vspace{2.0mm}
+    Esprit d'équipe\par\vspace{2.0mm}
+    Capacité d'analyse\par\vspace{2.0mm}
+    Résolution de problèmes
+  };
+
+% ==================================================
+% RIGHT COLUMN: INTERESTS
+% ==================================================
+\node[anchor=north west,text width=58mm,inner sep=0pt] at
+  ($(current page.north west)+(137.8mm,-260.0mm)$) {%
+    \sectiontitle{Centres d'intérêt}\par\vspace{3.0mm}
+    \rightbody
+    Génie logiciel\par\vspace{1.7mm}
+    Conception et développement d'applications\par\vspace{1.7mm}
+    Veille technologique
+  };
+
+\end{tikzpicture}
+\null
+\end{document}

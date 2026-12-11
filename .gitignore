@@ -1,0 +1,34 @@
+# Environnement & secrets
+.env
+.env.*
+*.pem
+*.key
+*secret*
+
+# Bases de donnees locales (donnees personnelles / comptes utilisateurs)
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+*.tsbuildinfo
+
+# Logs & fichiers temporaires
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

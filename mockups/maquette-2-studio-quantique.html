@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maquette 2 — Studio Quantique Sombre</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #090D16;
+      --card: #111827;
+      --border: #243047;
+      --ink: #F1F5F9;
+      --muted: #94A3B8;
+      --cyan: #06B6D4;
+      --emerald: #10B981;
+    }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-mono-tech { font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeUp 0.2s ease-out; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .glow-cyan { box-shadow: 0 0 24px rgba(6, 182, 212, 0.15); }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <div class="sticky top-0 z-50 border-b border-[#243047] bg-[#090D16]/90 backdrop-blur px-4 py-3">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#06B6D4] text-[#090D16]">Maquette 2</span>
+        <span class="font-bold text-base tracking-tight">Studio Quantique Sombre</span>
+        <span class="hidden md:inline text-xs text-[#94A3B8]">• Dark-First, Cyan &amp; Émeraude • Tech IDE</span>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <button onclick="showScreen('home')" data-tab="home" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#06B6D4] text-[#090D16] transition">1. Accueil</button>
+        <button onclick="showScreen('auth')" data-tab="auth" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#111827] border border-[#243047] text-[#F1F5F9] hover:border-[#06B6D4] transition">2. Connexion</button>
+        <button onclick="showScreen('input')" data-tab="input" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#111827] border border-[#243047] text-[#F1F5F9] hover:border-[#06B6D4] transition">3. Saisie PL</button>
+        <button onclick="showScreen('solve')" data-tab="solve" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#111827] border border-[#243047] text-[#F1F5F9] hover:border-[#06B6D4] transition">4. Résolution</button>
+        <button onclick="showScreen('chat')" data-tab="chat" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#111827] border border-[#243047] text-[#F1F5F9] hover:border-[#06B6D4] transition">5. Chat intégré</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="max-w-6xl mx-auto p-4 md:p-8">
+    <section id="screen-home" class="screen active space-y-10">
+      <header class="flex items-center justify-between border-b border-[#243047] pb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#06B6D4] to-[#10B981] text-[#090D16] flex items-center justify-center font-mono-tech font-extrabold text-lg">Δ</div>
+          <div>
+            <div class="font-bold text-lg tracking-tight">OptiCore <span class="text-[#06B6D4] font-mono-tech text-xs">v2.0</span></div>
+            <div class="text-[11px] text-[#94A3B8]">Solveur Simplexe Exact &amp; Pédagogique</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-xs px-2.5 py-1 rounded-lg border border-[#243047] bg-[#111827] text-[#94A3B8]">🌙 Sombre</span>
+          <button onclick="showScreen('auth')" class="px-4 py-2 rounded-lg text-xs font-bold bg-[#06B6D4] text-[#090D16] hover:bg-[#22D3EE]">Connexion</button>
+        </div>
+      </header>
+
+      <div class="grid md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono-tech bg-[#111827] border border-[#243047] text-[#06B6D4]">
+            <span class="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
+            Moteur rationnel exact • B⁻¹b &amp; c̄ₑᵀ
+          </div>
+          <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
+            L'optimisation linéaire en <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#06B6D4] to-[#10B981]">haute précision.</span>
+          </h1>
+          <p class="text-sm md:text-base text-[#94A3B8] leading-relaxed">
+            Un environnement de travail pensé pour les étudiants et ingénieurs : calcul exact sans flottants, graphes interactifs, animation des pivots et assistant IA embarqué.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="showScreen('input')" class="px-5 py-3 rounded-xl text-sm font-bold bg-[#06B6D4] text-[#090D16] glow-cyan hover:bg-[#22D3EE]">Nouveau problème +</button>
+            <button onclick="showScreen('solve')" class="px-5 py-3 rounded-xl text-sm font-semibold bg-[#111827] border border-[#243047] text-[#F1F5F9] hover:border-[#06B6D4]">Explorer une résolution</button>
+          </div>
+        </div>
+        <div class="md:col-span-5 bg-[#111827] border border-[#243047] rounded-2xl p-5 glow-cyan space-y-4">
+          <div class="flex items-center justify-between text-xs text-[#94A3B8] border-b border-[#243047] pb-2.5">
+            <span class="font-mono-tech">simplex_engine.ts</span>
+            <span class="text-[#10B981] font-mono-tech">OPTIMAL (3 itér.)</span>
+          </div>
+          <svg viewBox="0 0 260 150" class="w-full h-36 bg-[#090D16] rounded-xl border border-[#243047]">
+            <line x1="30" y1="130" x2="240" y2="130" stroke="#334155" stroke-width="1.5"/>
+            <line x1="30" y1="130" x2="30" y2="15" stroke="#334155" stroke-width="1.5"/>
+            <polygon points="30,130 30,50 130,30 190,85 150,130" fill="rgba(6,182,212,0.18)" stroke="#06B6D4" stroke-width="2"/>
+            <line x1="80" y1="140" x2="210" y2="10" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <circle cx="130" cy="30" r="5" fill="#10B981" stroke="#090D16" stroke-width="2"/>
+            <text x="138" y="28" fill="#10B981" font-size="10" font-family="monospace">M* (250, 100)</text>
+          </svg>
+          <div class="flex justify-between text-xs font-mono-tech">
+            <span class="text-[#94A3B8]">Z* = 3800</span>
+            <span class="text-[#06B6D4]">0.00 erreur d'arrondi</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-auth" class="screen">
+      <div class="max-w-md mx-auto bg-[#111827] border border-[#243047] rounded-2xl p-8 glow-cyan space-y-6">
+        <div class="space-y-1 text-center">
+          <h2 class="text-2xl font-extrabold">Connexion au Studio</h2>
+          <p class="text-xs text-[#94A3B8]">Historique, maîtrise et exports PDF synchronisés.</p>
+        </div>
+        <button class="w-full py-2.5 rounded-xl bg-[#182235] border border-[#243047] hover:border-[#06B6D4] text-xs font-semibold">Continuer avec Google OAuth</button>
+        <form class="space-y-4" onsubmit="event.preventDefault(); showScreen('input')">
+          <div>
+            <label class="block text-xs font-medium text-[#94A3B8] mb-1">Email</label>
+            <input type="email" value="ingenieur@esiee.fr" class="w-full px-3.5 py-2.5 rounded-xl bg-[#090D16] border border-[#243047] text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-[#94A3B8] mb-1">Mot de passe</label>
+            <input type="password" value="••••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-[#090D16] border border-[#243047] text-sm" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#06B6D4] text-[#090D16] text-sm font-bold hover:bg-[#22D3EE]">Entrer dans le workspace</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="screen-input" class="screen space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#243047] pb-4">
+        <h2 class="text-2xl font-extrabold">Éditeur de Programme Linéaire</h2>
+        <div class="flex gap-2">
+          <button class="px-3 py-1.5 rounded-lg text-xs bg-[#182235] border border-[#06B6D4] text-[#06B6D4]">Ébénisterie</button>
+          <button class="px-3 py-1.5 rounded-lg text-xs bg-[#111827] border border-[#243047] text-[#94A3B8]">Solutions multiples</button>
+          <button class="px-3 py-1.5 rounded-lg text-xs bg-[#111827] border border-[#243047] text-[#94A3B8]">Infaisable</button>
+        </div>
+      </div>
+      <div class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-[#111827] border border-[#243047] rounded-2xl p-6 space-y-5">
+          <div class="grid grid-cols-3 gap-3">
+            <select class="px-3 py-2 rounded-lg bg-[#090D16] border border-[#243047] text-sm font-semibold text-[#06B6D4]"><option>MAX Z</option><option>MIN Z</option></select>
+            <input type="number" value="2" class="px-3 py-2 rounded-lg bg-[#090D16] border border-[#243047] text-sm font-mono-tech" />
+            <input type="number" value="3" class="px-3 py-2 rounded-lg bg-[#090D16] border border-[#243047] text-sm font-mono-tech" />
+          </div>
+          <div class="bg-[#090D16] p-4 rounded-xl border border-[#243047] font-mono-tech text-sm space-y-3">
+            <div class="text-[#06B6D4]">Objectif : 12 x₁ + 8 x₂</div>
+            <div class="text-[#94A3B8] text-xs space-y-2">
+              <div>C₁ : 4 x₁ + 4 x₂ ≤ 1400</div>
+              <div>C₂ : 6 x₁ + 3 x₂ ≤ 1800</div>
+              <div>C₃ : 2 x₁ + 6 x₂ ≤ 1800</div>
+            </div>
+          </div>
+          <button onclick="showScreen('solve')" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#06B6D4] to-[#10B981] text-[#090D16] font-bold text-sm">Exécuter le solveur →</button>
+        </div>
+        <div class="lg:col-span-5 bg-[#111827] border border-[#243047] rounded-2xl p-6 space-y-4">
+          <div class="text-xs font-mono-tech text-[#10B981]">● VALIDATION TEMPS RÉEL OK</div>
+          <div class="bg-[#090D16] p-4 rounded-xl border border-[#243047] font-mono-tech text-xs space-y-1.5">
+            <div class="text-[#F59E0B]">Forme Standard P₁ :</div>
+            <div>min z = -12x₁ - 8x₂</div>
+            <div>4x₁ + 4x₂ + s₁ = 1400</div>
+            <div>6x₁ + 3x₂ + s₂ = 1800</div>
+            <div>2x₁ + 6x₂ + s₃ = 1800</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-solve" class="screen space-y-5">
+      <div class="bg-[#111827] border border-[#243047] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 text-xs font-mono-tech">
+          <span class="px-2.5 py-1 rounded bg-[#06B6D4] text-[#090D16] font-bold">STEP 04/06</span>
+          <span>Itération 1 • Base {s₁, s₂, s₃} → {s₁, x₁, s₃}</span>
+        </div>
+        <div class="flex gap-2 text-xs">
+          <span class="px-3 py-1 rounded-lg bg-[#182235] border border-[#10B981] text-[#10B981]">🎯 À toi de jouer</span>
+          <span class="px-3 py-1 rounded-lg bg-[#182235] border border-[#243047]">PDF ⬇</span>
+        </div>
+      </div>
+      <div class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 bg-[#111827] border border-[#243047] rounded-2xl p-6 space-y-5">
+          <div class="grid md:grid-cols-2 gap-4 font-mono-tech text-xs">
+            <div class="bg-[#090D16] p-4 rounded-xl border border-[#243047] space-y-2">
+              <div class="text-[#94A3B8]">c̄ₑᵀ (Coûts réduits)</div>
+              <div class="flex gap-3">
+                <span class="px-2 py-1 rounded bg-[#06B6D4]/20 text-[#06B6D4] border border-[#06B6D4]">B : -12</span>
+                <span class="px-2 py-1 rounded bg-[#182235]">W : -8</span>
+              </div>
+            </div>
+            <div class="bg-[#090D16] p-4 rounded-xl border border-[#243047] space-y-2">
+              <div class="text-[#94A3B8]">Ratios b̄ / P</div>
+              <div class="flex gap-2">
+                <span>s₁: 350</span>
+                <span class="px-2 py-0.5 rounded bg-[#F59E0B]/20 text-[#F59E0B] border border-[#F59E0B]">s₂: 300</span>
+                <span>s₃: 900</span>
+              </div>
+            </div>
+          </div>
+          <div class="bg-[#090D16] p-4 rounded-xl border border-[#243047] font-mono-tech text-xs">
+            <div class="text-[#10B981] mb-2">Nouvelle base VB₁ = {s₁, B, s₃}</div>
+            <div>b̄ = [ 200, 300, 1200 ]ᵀ &nbsp;|&nbsp; Profit courant P = 3600</div>
+          </div>
+        </div>
+        <aside class="lg:col-span-4 space-y-4">
+          <div class="bg-[#111827] border border-[#06B6D4]/40 rounded-2xl p-5 space-y-3">
+            <div class="text-xs font-bold text-[#06B6D4]">POURQUOI ON FAIT ÇA ?</div>
+            <p class="text-xs text-[#94A3B8] leading-relaxed"><strong class="text-[#F1F5F9]">Règle de Dantzig :</strong> La variable B a le coût réduit le plus négatif (-12), offrant le plus grand gain par unité.</p>
+          </div>
+          <button onclick="showScreen('chat')" class="w-full p-4 rounded-2xl bg-[#182235] border border-[#243047] hover:border-[#06B6D4] text-left text-xs">
+            <span class="font-bold text-[#06B6D4]">⚡ Assistant IA</span> — Poser une question sur B⁻¹
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="screen-chat" class="screen">
+      <div class="bg-[#111827] border border-[#243047] rounded-2xl p-5 max-w-3xl mx-auto space-y-4">
+        <div class="flex items-center justify-between border-b border-[#243047] pb-3">
+          <span class="font-bold text-sm text-[#06B6D4]">Assistant Quantique • Contexte : Itération 1</span>
+          <span class="text-[11px] font-mono-tech text-[#10B981]">SYNC ACTIVE</span>
+        </div>
+        <div class="space-y-3 text-xs">
+          <div class="bg-[#06B6D4] text-[#090D16] font-medium px-4 py-2.5 rounded-xl ml-auto max-w-sm">Pourquoi le profit passe à 3600 après ce pivot ?</div>
+          <div class="bg-[#090D16] border border-[#243047] px-4 py-3 rounded-xl max-w-lg text-[#94A3B8] leading-relaxed">
+            On a fait entrer <span class="text-[#F1F5F9] font-mono-tech">B = 300</span> avec un gain marginal de <span class="text-[#10B981] font-mono-tech">12 €</span> par paquet. Le gain total est donc <span class="text-[#06B6D4] font-mono-tech">300 × 12 = 3600 €</span>.
+          </div>
+        </div>
+        <div class="flex gap-2 pt-2">
+          <input type="text" placeholder="Demander une explication..." class="flex-1 px-3.5 py-2 rounded-xl bg-[#090D16] border border-[#243047] text-xs" />
+          <button class="px-4 py-2 rounded-xl bg-[#06B6D4] text-[#090D16] font-bold text-xs">Envoyer</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + id).classList.add('active');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        if (b.dataset.tab === id) {
+          b.className = 'tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#06B6D4] text-[#090D16] transition';
+        } else {
+          b.className = 'tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#111827] border border-[#243047] text-[#F1F5F9] hover:border-[#06B6D4] transition';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
