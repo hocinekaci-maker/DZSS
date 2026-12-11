@@ -235,12 +235,23 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
 
         {/* Center Crystal Polytope Emblem */}
         <div className="dzss-center-emblem" aria-hidden="true">
-          <svg viewBox="0 0 260 280" className="dzss-crystal-svg">
+          <svg viewBox="0 0 280 300" className="dzss-crystal-svg">
             <defs>
-              <linearGradient id="dzssCrystal" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#7DD3FC" stopOpacity="0.85" />
-                <stop offset="50%" stopColor="#2DD4BF" stopOpacity="0.55" />
-                <stop offset="100%" stopColor="#818CF8" stopOpacity="0.8" />
+              <linearGradient id="dzssCrystalOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#E0F2FE" stopOpacity="0.92" />
+                <stop offset="35%" stopColor="#38BDF8" stopOpacity="0.45" />
+                <stop offset="70%" stopColor="#2DD4BF" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="#818CF8" stopOpacity="0.78" />
+              </linearGradient>
+              <linearGradient id="dzssCrystalInner" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#7FF0DE" stopOpacity="0.35" />
+                <stop offset="50%" stopColor="#0F172A" stopOpacity="0.25" />
+                <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.4" />
+              </linearGradient>
+              <linearGradient id="dzssBevel" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
+                <stop offset="50%" stopColor="#7DD3FC" stopOpacity="0.65" />
+                <stop offset="100%" stopColor="#2DD4BF" stopOpacity="0.85" />
               </linearGradient>
               <filter id="dzssGlow">
                 <feGaussianBlur stdDeviation="5" result="blur" />
@@ -249,38 +260,75 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
                   <feMergeNode in="SourceGraphic" />
                 </feMerge>
               </filter>
+              <filter id="yazGlow">
+                <feGaussianBlur stdDeviation="4" result="b" />
+                <feMerge>
+                  <feMergeNode in="b" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
             </defs>
-            {/* Outer golden simplex network */}
-            <g stroke="#FBBF24" strokeOpacity="0.45" strokeWidth="1.2">
-              <line x1="20" y1="190" x2="95" y2="155" />
-              <line x1="95" y1="155" x2="175" y2="175" />
-              <line x1="175" y1="175" x2="245" y2="205" />
-              <line x1="65" y1="225" x2="135" y2="210" />
-              <line x1="135" y1="210" x2="210" y2="230" />
+
+            {/* Golden simplex network rays */}
+            <g stroke="#FBBF24" strokeOpacity="0.55" strokeWidth="1.3">
+              <line x1="15" y1="205" x2="95" y2="175" />
+              <line x1="95" y1="175" x2="175" y2="195" />
+              <line x1="175" y1="195" x2="262" y2="220" />
+              <line x1="55" y1="242" x2="140" y2="225" />
+              <line x1="140" y1="225" x2="225" y2="245" />
             </g>
-            {/* Crystal Polytope */}
+
+            {/* Back 3D glass depth layer */}
             <polygon
-              points="135,28 175,92 215,72 195,165 145,212 95,185 65,112 108,82"
-              fill="url(#dzssCrystal)"
-              stroke="#E0F2FE"
-              strokeWidth="1.8"
+              points="152,22 184,84 228,62 204,168 152,226 96,194 64,116 112,80"
+              fill="url(#dzssCrystalInner)"
+              stroke="rgba(125,211,252,0.45)"
+              strokeWidth="1.2"
+            />
+
+            {/* Main 3D glass crystal */}
+            <polygon
+              points="144,28 176,90 220,68 196,174 144,230 88,198 56,120 104,84"
+              fill="url(#dzssCrystalOuter)"
+              stroke="url(#dzssBevel)"
+              strokeWidth="2.4"
               filter="url(#dzssGlow)"
             />
-            <polyline
-              points="135,28 145,212 175,92 95,185 215,72"
-              fill="none"
-              stroke="rgba(255,255,255,0.4)"
-              strokeWidth="1"
-            />
-            {/* Amazigh Yaz symbol in center */}
-            <g stroke="#EF4444" strokeWidth="5.5" strokeLinecap="round" fill="none" filter="url(#dzssGlow)">
-              <line x1="135" y1="90" x2="135" y2="162" />
-              <path d="M 105,94 Q 135,118 165,94" />
-              <path d="M 105,158 Q 135,134 165,158" />
+
+            {/* Internal crystal facets & specular highlights */}
+            <g stroke="rgba(255,255,255,0.48)" strokeWidth="1.1" fill="none">
+              <polyline points="144,28 144,230" />
+              <polyline points="56,120 144,142 220,68" />
+              <polyline points="88,198 144,142 196,174" />
+              <polyline points="104,84 144,142 176,90" />
             </g>
-            <circle cx="20" cy="190" r="3" fill="#FBBF24" />
-            <circle cx="245" cy="205" r="3" fill="#FBBF24" />
-            <circle cx="135" cy="28" r="4" fill="#7FF0DE" />
+
+            {/* Specular white edge highlights */}
+            <polyline
+              points="144,28 104,84 56,120"
+              fill="none"
+              stroke="#FFFFFF"
+              strokeWidth="2.5"
+              strokeOpacity="0.85"
+              strokeLinecap="round"
+            />
+            <circle cx="144" cy="28" r="4.5" fill="#FFFFFF" filter="url(#dzssGlow)" />
+
+            {/* Amazigh Yaz symbol in glowing crimson */}
+            <g stroke="#EF4444" strokeWidth="6" strokeLinecap="round" fill="none" filter="url(#yazGlow)">
+              <line x1="142" y1="88" x2="142" y2="164" />
+              <path d="M 110,92 Q 142,118 174,92" />
+              <path d="M 110,160 Q 142,134 174,160" />
+            </g>
+            {/* Subtle highlight inside Yaz */}
+            <g stroke="#FCA5A5" strokeWidth="1.5" strokeLinecap="round" fill="none" opacity="0.7">
+              <line x1="141" y1="90" x2="141" y2="162" />
+            </g>
+
+            {/* Glowing golden vertices */}
+            <circle cx="15" cy="205" r="3.5" fill="#FDE68A" />
+            <circle cx="262" cy="220" r="3.5" fill="#FDE68A" />
+            <circle cx="144" cy="230" r="4" fill="#7FF0DE" />
           </svg>
         </div>
 
