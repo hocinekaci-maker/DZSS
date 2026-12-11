@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AlertCircle, Calculator, Menu, TrendingUp } from 'lucide-react'
 import { Sidebar } from './components/Sidebar'
+import { SupportChatWidget } from './components/SupportChatWidget'
 import { WorkflowStepper } from './components/WorkflowStepper'
 import { AboutPage } from './pages/AboutPage'
 import { AuthPage } from './pages/AuthPage'
@@ -303,6 +304,7 @@ export function App() {
           {currentPage === 'about' && <AboutPage />}
         </main>
       </div>
+      <SupportChatWidget problem={problem} solution={solution} onNavigate={setCurrentPage} />
     </div>
   )
 }

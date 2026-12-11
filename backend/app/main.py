@@ -40,11 +40,20 @@ app.include_router(auth_router)
 app.include_router(simplex_router)
 
 # Servir le frontend compilé (frontend/dist) en production si présent
-FRONTEND_DIST = Path(__file__).resolve().parents[2].parent / "frontend" / "dist"
+_CANDIDATES = [
+    Path(__file__).resolve().parents[2] / "frontend" / "dist",
+    Path("/app/frontend/dist"),
+]
+FRONTEND_DIST = next((p for p in _CANDIDATES if p.is_dir()), _CANDIDATES[0])
+
 if FRONTEND_DIST.exists():
     assets_dir = FRONTEND_DIST / "assets"
     if assets_dir.exists():
         app.mount("/assets", StaticFiles(directory=assets_dir), name="assets")
+
+    @app.get("/", include_in_schema=False)
+    def serve_root():
+        return FileResponse(FRONTEND_DIST / "index.html")
 
     @app.get("/{full_path:path}", include_in_schema=False)
     def serve_spa(full_path: str):
