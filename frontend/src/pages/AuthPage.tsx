@@ -20,6 +20,75 @@ interface AuthPageProps {
   onAuthenticated: (user: UserProfile) => void
 }
 
+function CrystalLogoSVG({
+  className = '',
+  showReflection = false,
+}: {
+  className?: string
+  showReflection?: boolean
+}) {
+  return (
+    <svg viewBox="0 0 220 240" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="crystalGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#67e8f9" stopOpacity="0.45" />
+          <stop offset="50%" stopColor="#10b981" stopOpacity="0.2" />
+          <stop offset="100%" stopColor="#06b6d4" stopOpacity="0.5" />
+        </linearGradient>
+        <linearGradient id="crystalEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#a5f3fc" />
+          <stop offset="50%" stopColor="#34d399" />
+          <stop offset="100%" stopColor="#22d3ee" />
+        </linearGradient>
+        <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="4" result="blur" />
+          <feComposite in="SourceGraphic" in2="blur" operator="over" />
+        </filter>
+      </defs>
+
+      <g filter="url(#neonGlow)">
+        <polygon
+          points="118,18 148,58 178,42 142,158 118,132 94,165 62,135 42,188 82,42 108,65"
+          fill="url(#crystalGlass)"
+          stroke="url(#crystalEdge)"
+          strokeWidth="1.5"
+          opacity="0.6"
+        />
+        <polygon
+          points="110,25 140,65 170,48 134,165 110,138 86,172 54,142 34,195 74,48 100,72"
+          fill="url(#crystalGlass)"
+          stroke="url(#crystalEdge)"
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+        />
+        <polyline
+          points="74,48 86,172 110,95 134,165 170,48"
+          stroke="#a5f3fc"
+          strokeWidth="1.2"
+          strokeOpacity="0.7"
+        />
+        <line x1="110" y1="25" x2="110" y2="138" stroke="#6ee7b7" strokeWidth="1.2" strokeOpacity="0.7" />
+        <g stroke="#ef4444" strokeWidth="5.5" strokeLinecap="round">
+          <line x1="108" y1="68" x2="108" y2="146" />
+          <path d="M 80 76 Q 108 104 136 76" fill="none" />
+          <path d="M 80 138 Q 108 110 136 138" fill="none" />
+        </g>
+      </g>
+
+      {showReflection && (
+        <g transform="translate(0, 395) scale(1, -0.45)" opacity="0.22">
+          <polygon
+            points="110,25 140,65 170,48 134,165 110,138 86,172 54,142 34,195 74,48 100,72"
+            fill="url(#crystalGlass)"
+            stroke="#34d399"
+            strokeWidth="2"
+          />
+        </g>
+      )}
+    </svg>
+  )
+}
+
 export function AuthPage({ onAuthenticated }: AuthPageProps) {
   const [mode, setMode] = useState<'register' | 'login'>('register')
   const [fullName, setFullName] = useState('')
@@ -112,33 +181,51 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
       {/* Top Navigation Bar */}
       <header className="dzss-topbar">
         <div className="dzss-topbar-brand">
-          <img
-            src="/dzss-logo.jpg"
-            alt="Logo DZSS"
-            style={{
-              width: 36,
-              height: 36,
-              borderRadius: 9,
-              objectFit: 'cover',
-              border: '1px solid rgba(45,212,191,0.4)',
-            }}
-          />
+          <svg viewBox="0 0 44 44" width="38" height="38" aria-hidden="true" style={{ flexShrink: 0, filter: 'drop-shadow(0 0 8px rgba(45,212,191,0.5))' }}>
+            <polygon points="22,3 38,12 38,32 22,41 6,32 6,12" fill="rgba(45,212,191,0.12)" stroke="#5EEAD4" strokeWidth="1.2" />
+            <polygon points="22,6 28,15 35,11 31,27 22,36 13,30 9,18 16,13" fill="rgba(56,189,248,0.28)" stroke="#E0F2FE" strokeWidth="1.3" />
+            <g stroke="#EF4444" strokeWidth="2.2" strokeLinecap="round" fill="none">
+              <line x1="22" y1="14" x2="22" y2="28" />
+              <path d="M 16,15 Q 22,20 28,15" />
+              <path d="M 16,27 Q 22,22 28,27" />
+            </g>
+          </svg>
           <div>
-            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 16, letterSpacing: '0.02em', color: '#fff' }}>
+            <div
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontWeight: 800,
+                fontSize: 19,
+                letterSpacing: '0.03em',
+                background: 'linear-gradient(90deg, #FFFFFF 0%, #7DD3FC 50%, #34D399 100%)',
+                WebkitBackgroundClip: 'text',
+                backgroundClip: 'text',
+                color: 'transparent',
+                lineHeight: 1.05,
+              }}
+            >
               DZSS
             </div>
-            <div style={{ fontSize: 9.5, letterSpacing: '0.12em', color: '#94A3B8', textTransform: 'uppercase' }}>
+            <div style={{ fontSize: 9.5, letterSpacing: '0.14em', color: '#94A3B8', textTransform: 'uppercase' }}>
               Simplex Solver
             </div>
           </div>
         </div>
 
         <nav className="dzss-topbar-links" aria-label="Aperçu plateforme">
-          <span>Solveur</span>
-          <span>Visualisation 3D</span>
-          <span>Matrices &amp; Pivots</span>
-          <span>Documentation</span>
-          <span>Espace Académique</span>
+          {(lang === 'FR'
+            ? ['Solveur', 'Visualisation 3D', 'Matrices & Pivots', 'Documentation', 'Espace Académique']
+            : ['Solver', '3D Visualization', 'Matrices & Pivots', 'Documentation', 'Academic Space']
+          ).map((item) => (
+            <button
+              key={item}
+              type="button"
+              onClick={() => setMode('login')}
+              style={{ background: 'none', border: 'none', color: 'inherit', font: 'inherit', cursor: 'pointer', padding: 0 }}
+            >
+              {item}
+            </button>
+          ))}
         </nav>
 
         <div className="dzss-topbar-right">
@@ -159,13 +246,15 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
               EN
             </button>
           </div>
-          <button
-            type="button"
+          <a
+            href="https://www.ummto.dz/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="dzss-univ-btn"
-            onClick={() => setMode('login')}
+            style={{ textDecoration: 'none' }}
           >
-            Accès Université [DZ] <ArrowUpRight size={13} />
-          </button>
+            {lang === 'FR' ? 'Accès Université [DZ]' : 'University Access [DZ]'} <ArrowUpRight size={13} />
+          </a>
         </div>
       </header>
 
@@ -175,15 +264,28 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
         <div className="dzss-hero-col">
           <div className="dzss-pill-badge">
             <Sparkles size={13} color="#2DD4BF" />
-            <span>Plateforme Académique d&apos;Optimisation — DZSS v2.0</span>
+            <span>
+              {lang === 'FR'
+                ? "Plateforme Académique d'Optimisation — DZSS v2.0"
+                : 'Academic Optimization Platform — DZSS v2.0'}
+            </span>
           </div>
 
           <h1 className="dzss-hero-title">DZSS</h1>
           <div className="dzss-hero-subtitle">Simplex Solver Platform</div>
 
           <p className="dzss-hero-desc">
-            Comprendre, Visualiser et Maîtriser la Méthode du Simplexe. Formulez jusqu&apos;à{' '}
-            <strong>1000+ variables</strong>, importez vos données et analysez chaque étape pas-à-pas.
+            {lang === 'FR' ? (
+              <>
+                Comprendre, Visualiser et Maîtriser la Méthode du Simplexe. Formulez jusqu&apos;à{' '}
+                <strong>1000+ variables</strong>, importez vos données et analysez chaque étape pas-à-pas.
+              </>
+            ) : (
+              <>
+                Understand, Visualize, and Master the Simplex Method. Formulate up to{' '}
+                <strong>1000+ variables</strong>, import your data, and analyze every step.
+              </>
+            )}
           </p>
 
           <div className="dzss-feature-pills">
@@ -235,101 +337,7 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
 
         {/* Center Crystal Polytope Emblem */}
         <div className="dzss-center-emblem" aria-hidden="true">
-          <svg viewBox="0 0 280 300" className="dzss-crystal-svg">
-            <defs>
-              <linearGradient id="dzssCrystalOuter" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#E0F2FE" stopOpacity="0.92" />
-                <stop offset="35%" stopColor="#38BDF8" stopOpacity="0.45" />
-                <stop offset="70%" stopColor="#2DD4BF" stopOpacity="0.55" />
-                <stop offset="100%" stopColor="#818CF8" stopOpacity="0.78" />
-              </linearGradient>
-              <linearGradient id="dzssCrystalInner" x1="100%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#7FF0DE" stopOpacity="0.35" />
-                <stop offset="50%" stopColor="#0F172A" stopOpacity="0.25" />
-                <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.4" />
-              </linearGradient>
-              <linearGradient id="dzssBevel" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
-                <stop offset="50%" stopColor="#7DD3FC" stopOpacity="0.65" />
-                <stop offset="100%" stopColor="#2DD4BF" stopOpacity="0.85" />
-              </linearGradient>
-              <filter id="dzssGlow">
-                <feGaussianBlur stdDeviation="5" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-              <filter id="yazGlow">
-                <feGaussianBlur stdDeviation="4" result="b" />
-                <feMerge>
-                  <feMergeNode in="b" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-
-            {/* Golden simplex network rays */}
-            <g stroke="#FBBF24" strokeOpacity="0.55" strokeWidth="1.3">
-              <line x1="15" y1="205" x2="95" y2="175" />
-              <line x1="95" y1="175" x2="175" y2="195" />
-              <line x1="175" y1="195" x2="262" y2="220" />
-              <line x1="55" y1="242" x2="140" y2="225" />
-              <line x1="140" y1="225" x2="225" y2="245" />
-            </g>
-
-            {/* Back 3D glass depth layer */}
-            <polygon
-              points="152,22 184,84 228,62 204,168 152,226 96,194 64,116 112,80"
-              fill="url(#dzssCrystalInner)"
-              stroke="rgba(125,211,252,0.45)"
-              strokeWidth="1.2"
-            />
-
-            {/* Main 3D glass crystal */}
-            <polygon
-              points="144,28 176,90 220,68 196,174 144,230 88,198 56,120 104,84"
-              fill="url(#dzssCrystalOuter)"
-              stroke="url(#dzssBevel)"
-              strokeWidth="2.4"
-              filter="url(#dzssGlow)"
-            />
-
-            {/* Internal crystal facets & specular highlights */}
-            <g stroke="rgba(255,255,255,0.48)" strokeWidth="1.1" fill="none">
-              <polyline points="144,28 144,230" />
-              <polyline points="56,120 144,142 220,68" />
-              <polyline points="88,198 144,142 196,174" />
-              <polyline points="104,84 144,142 176,90" />
-            </g>
-
-            {/* Specular white edge highlights */}
-            <polyline
-              points="144,28 104,84 56,120"
-              fill="none"
-              stroke="#FFFFFF"
-              strokeWidth="2.5"
-              strokeOpacity="0.85"
-              strokeLinecap="round"
-            />
-            <circle cx="144" cy="28" r="4.5" fill="#FFFFFF" filter="url(#dzssGlow)" />
-
-            {/* Amazigh Yaz symbol in glowing crimson */}
-            <g stroke="#EF4444" strokeWidth="6" strokeLinecap="round" fill="none" filter="url(#yazGlow)">
-              <line x1="142" y1="88" x2="142" y2="164" />
-              <path d="M 110,92 Q 142,118 174,92" />
-              <path d="M 110,160 Q 142,134 174,160" />
-            </g>
-            {/* Subtle highlight inside Yaz */}
-            <g stroke="#FCA5A5" strokeWidth="1.5" strokeLinecap="round" fill="none" opacity="0.7">
-              <line x1="141" y1="90" x2="141" y2="162" />
-            </g>
-
-            {/* Glowing golden vertices */}
-            <circle cx="15" cy="205" r="3.5" fill="#FDE68A" />
-            <circle cx="262" cy="220" r="3.5" fill="#FDE68A" />
-            <circle cx="144" cy="230" r="4" fill="#7FF0DE" />
-          </svg>
+          <CrystalLogoSVG className="dzss-crystal-svg" showReflection={true} />
         </div>
 
         {/* Right Auth Card */}
