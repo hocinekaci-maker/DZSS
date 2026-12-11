@@ -8,7 +8,6 @@ import {
   LayoutDashboard,
   LogOut,
   Moon,
-  Sigma,
   Sun,
   TrendingUp,
   UserCircle2,
@@ -66,14 +65,23 @@ export function Sidebar({
   return (
     <aside className={`sidebar ${mobileOpen ? 'open' : ''}`}>
       <div className="sidebar-brand">
-        <div className="brand-icon">
-          <Sigma size={21} />
-        </div>
+        <img
+          src="/dzss-logo.jpg"
+          alt="Logo DZSS"
+          style={{
+            width: 42,
+            height: 42,
+            borderRadius: 10,
+            objectFit: 'cover',
+            border: '1px solid rgba(255,255,255,0.2)',
+            flexShrink: 0,
+          }}
+        />
         <div>
           <div className="brand-title">
-            Simplexe<span style={{ color: '#2DD4BF' }}>.lab</span>
+            DZSS<span style={{ color: '#2DD4BF' }}> · Simplexe</span>
           </div>
-          <div className="brand-subtitle">Programmation Linéaire</div>
+          <div className="brand-subtitle">Optimization Platform</div>
         </div>
       </div>
 

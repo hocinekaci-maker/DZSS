@@ -1,5 +1,18 @@
 import { useState, type FormEvent } from 'react'
-import { AlertCircle, ArrowRight, CheckCircle2, Lock, Mail, Sigma, User } from 'lucide-react'
+import {
+  AlertCircle,
+  ArrowRight,
+  ArrowUpRight,
+  Cpu,
+  FileText,
+  Grid3X3,
+  Lock,
+  Mail,
+  ShieldCheck,
+  Sparkles,
+  Triangle,
+  User,
+} from 'lucide-react'
 import { setStoredToken, simplexApi } from '../services/api'
 import type { UserProfile } from '../types/simplex'
 
@@ -8,12 +21,13 @@ interface AuthPageProps {
 }
 
 export function AuthPage({ onAuthenticated }: AuthPageProps) {
-  const [mode, setMode] = useState<'login' | 'register'>('register')
+  const [mode, setMode] = useState<'register' | 'login'>('register')
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [lang, setLang] = useState<'FR' | 'EN'>('FR')
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
@@ -34,40 +48,187 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
   }
 
   return (
-    <div className="auth-shell">
+    <div className="auth-shell dzss-auth-shell">
       <div className="auth-bg-grid" />
-      <div className="auth-container">
-        <div className="auth-hero">
-          <div className="brand-icon" style={{ width: 52, height: 52, borderRadius: 14, marginBottom: 20 }}>
-            <Sigma size={28} />
-          </div>
-          <span className="badge badge-info" style={{ marginBottom: 14 }}>
-            Plateforme Académique de Recherche Opérationnelle
-          </span>
-          <h1 style={{ fontSize: 32, fontWeight: 800, lineHeight: 1.2, margin: '0 0 14px', color: '#ffffff' }}>
-            SimplexLab
-          </h1>
-          <p style={{ fontSize: 16, color: '#cbd5e1', lineHeight: 1.65, margin: '0 0 24px' }}>
-            Comprendre, Visualiser et Maîtriser la Méthode du Simplexe. Créez votre espace personnel
-            pour formuler jusqu&apos;à 1000 variables, importer vos données et exporter chaque étape en PDF (FR / EN).
-          </p>
+      <div className="dzss-aurora-center" aria-hidden="true" />
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            {[
-              'Moteur Simplexe en deux phases codé from scratch en Python',
-              'Importation automatique CSV / JSON / Excel pour grands modèles',
-              'Export PDF bilingue (Français & Anglais) de chaque étape',
-              'Mode apprentissage interactif et solveur graphique 2D exact',
-            ].map((feat) => (
-              <div key={feat} style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#e2e8f0', fontSize: 14 }}>
-                <CheckCircle2 size={17} color="#38bdf8" style={{ flexShrink: 0 }} />
-                <span>{feat}</span>
-              </div>
-            ))}
+      {/* Top Navigation Bar */}
+      <header className="dzss-topbar">
+        <div className="dzss-topbar-brand">
+          <img
+            src="/dzss-logo.jpg"
+            alt="Logo DZSS"
+            style={{
+              width: 36,
+              height: 36,
+              borderRadius: 9,
+              objectFit: 'cover',
+              border: '1px solid rgba(45,212,191,0.4)',
+            }}
+          />
+          <div>
+            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 16, letterSpacing: '0.02em', color: '#fff' }}>
+              DZSS
+            </div>
+            <div style={{ fontSize: 9.5, letterSpacing: '0.12em', color: '#94A3B8', textTransform: 'uppercase' }}>
+              Simplex Solver
+            </div>
           </div>
         </div>
 
-        <div className="auth-card">
+        <nav className="dzss-topbar-links" aria-label="Aperçu plateforme">
+          <span>Solveur</span>
+          <span>Visualisation 3D</span>
+          <span>Matrices &amp; Pivots</span>
+          <span>Documentation</span>
+          <span>Espace Académique</span>
+        </nav>
+
+        <div className="dzss-topbar-right">
+          <div className="dzss-lang-switch">
+            <button
+              type="button"
+              className={lang === 'FR' ? 'active' : ''}
+              onClick={() => setLang('FR')}
+            >
+              FR
+            </button>
+            <span style={{ opacity: 0.35 }}>|</span>
+            <button
+              type="button"
+              className={lang === 'EN' ? 'active' : ''}
+              onClick={() => setLang('EN')}
+            >
+              EN
+            </button>
+          </div>
+          <button
+            type="button"
+            className="dzss-univ-btn"
+            onClick={() => setMode('login')}
+          >
+            Accès Université [DZ] <ArrowUpRight size={13} />
+          </button>
+        </div>
+      </header>
+
+      {/* Main 3-Column Hero + Crystal Polytope + Auth Card */}
+      <div className="dzss-auth-main">
+        {/* Left Hero */}
+        <div className="dzss-hero-col">
+          <div className="dzss-pill-badge">
+            <Sparkles size={13} color="#2DD4BF" />
+            <span>Plateforme Académique d&apos;Optimisation — DZSS v2.0</span>
+          </div>
+
+          <h1 className="dzss-hero-title">DZSS</h1>
+          <div className="dzss-hero-subtitle">Simplex Solver Platform</div>
+
+          <p className="dzss-hero-desc">
+            Comprendre, Visualiser et Maîtriser la Méthode du Simplexe. Formulez jusqu&apos;à{' '}
+            <strong>1000+ variables</strong>, importez vos données et analysez chaque étape pas-à-pas.
+          </p>
+
+          <div className="dzss-feature-pills">
+            <span className="dzss-feat-pill">
+              <Cpu size={13} color="#38BDF8" /> Moteur 2 Phases (Python)
+            </span>
+            <span className="dzss-feat-pill">
+              <Grid3X3 size={13} color="#2DD4BF" /> Matrices &amp; Pivotement
+            </span>
+            <span className="dzss-feat-pill">
+              <Triangle size={13} color="#A78BFA" /> Polytope 3D Interactif
+            </span>
+            <span className="dzss-feat-pill">
+              <FileText size={13} color="#FBBF24" /> Rapport PDF (FR / EN)
+            </span>
+          </div>
+
+          {/* Bottom-left Feasible Region Preview Card */}
+          <div className="dzss-preview-card">
+            <svg viewBox="0 0 90 90" width="76" height="76" aria-hidden="true" style={{ flexShrink: 0 }}>
+              <polygon
+                points="45,8 78,27 78,63 45,82 12,63 12,27"
+                fill="rgba(45,212,191,0.12)"
+                stroke="#2DD4BF"
+                strokeWidth="1.5"
+              />
+              <polyline points="45,8 45,82" stroke="rgba(167,139,250,0.45)" strokeWidth="1" />
+              <polyline points="12,27 78,63" stroke="rgba(167,139,250,0.45)" strokeWidth="1" />
+              <polyline points="78,27 12,63" stroke="rgba(167,139,250,0.45)" strokeWidth="1" />
+              <polyline points="12,63 45,27 78,27" fill="none" stroke="#FBBF24" strokeWidth="2.2" />
+              <circle cx="45" cy="8" r="3" fill="#2DD4BF" />
+              <circle cx="78" cy="27" r="3.5" fill="#FBBF24" />
+              <circle cx="12" cy="63" r="2.5" fill="#fff" />
+            </svg>
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <span className="dzss-region-pill">Région Réalisable</span>
+              <div className="math-mono" style={{ fontSize: 13.5, fontWeight: 700, color: '#F8FAFC', marginTop: 6 }}>
+                S₀ → S₁ → S₂ → <span style={{ color: '#34D399' }}>Optimal (Z* = 14 820)</span>
+              </div>
+              <div className="dzss-progress-bar">
+                <div className="dzss-progress-fill" />
+              </div>
+              <div style={{ fontSize: 11.5, color: '#94A3B8', marginTop: 6 }}>
+                Pivot #3 · Variables: 1000+ · Contraintes: 500+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Center Crystal Polytope Emblem */}
+        <div className="dzss-center-emblem" aria-hidden="true">
+          <svg viewBox="0 0 260 280" className="dzss-crystal-svg">
+            <defs>
+              <linearGradient id="dzssCrystal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#7DD3FC" stopOpacity="0.85" />
+                <stop offset="50%" stopColor="#2DD4BF" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="#818CF8" stopOpacity="0.8" />
+              </linearGradient>
+              <filter id="dzssGlow">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            {/* Outer golden simplex network */}
+            <g stroke="#FBBF24" strokeOpacity="0.45" strokeWidth="1.2">
+              <line x1="20" y1="190" x2="95" y2="155" />
+              <line x1="95" y1="155" x2="175" y2="175" />
+              <line x1="175" y1="175" x2="245" y2="205" />
+              <line x1="65" y1="225" x2="135" y2="210" />
+              <line x1="135" y1="210" x2="210" y2="230" />
+            </g>
+            {/* Crystal Polytope */}
+            <polygon
+              points="135,28 175,92 215,72 195,165 145,212 95,185 65,112 108,82"
+              fill="url(#dzssCrystal)"
+              stroke="#E0F2FE"
+              strokeWidth="1.8"
+              filter="url(#dzssGlow)"
+            />
+            <polyline
+              points="135,28 145,212 175,92 95,185 215,72"
+              fill="none"
+              stroke="rgba(255,255,255,0.4)"
+              strokeWidth="1"
+            />
+            {/* Amazigh Yaz symbol in center */}
+            <g stroke="#EF4444" strokeWidth="5.5" strokeLinecap="round" fill="none" filter="url(#dzssGlow)">
+              <line x1="135" y1="90" x2="135" y2="162" />
+              <path d="M 105,94 Q 135,118 165,94" />
+              <path d="M 105,158 Q 135,134 165,158" />
+            </g>
+            <circle cx="20" cy="190" r="3" fill="#FBBF24" />
+            <circle cx="245" cy="205" r="3" fill="#FBBF24" />
+            <circle cx="135" cy="28" r="4" fill="#7FF0DE" />
+          </svg>
+        </div>
+
+        {/* Right Auth Card */}
+        <div className="auth-card dzss-auth-card">
           <div className="segmented" style={{ width: '100%', marginBottom: 20 }}>
             <button
               type="button"
@@ -93,18 +254,18 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
             </button>
           </div>
 
-          <h2 style={{ margin: '0 0 6px', fontSize: 20, fontWeight: 700 }}>
-            {mode === 'register' ? 'Bienvenue sur SimplexLab' : 'Connexion à votre compte'}
+          <h2 style={{ margin: '0 0 6px', fontSize: 21, color: '#F8FAFC' }}>
+            {mode === 'register' ? 'Rejoindre SimplexLab DZSS' : 'Connexion à votre espace'}
           </h2>
-          <p style={{ margin: '0 0 18px', fontSize: 13.5, color: 'var(--text-secondary)' }}>
+          <p style={{ margin: '0 0 18px', fontSize: 13.5, color: '#94A3B8' }}>
             {mode === 'register'
               ? 'Créez votre compte étudiant ou enseignant pour accéder au solveur.'
-              : 'Entrez vos identifiants pour accéder à votre espace de résolution.'}
+              : 'Connectez-vous pour retrouver l’atelier d’optimisation linéaire.'}
           </p>
 
           {error && (
             <div className="alert alert-danger" style={{ marginBottom: 14 }}>
-              <AlertCircle size={17} />
+              <AlertCircle size={17} style={{ flexShrink: 0, marginTop: 1 }} />
               <div>{error}</div>
             </div>
           )}
@@ -112,20 +273,21 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             {mode === 'register' && (
               <div>
-                <label style={{ display: 'block', fontSize: 12.5, fontWeight: 600, marginBottom: 6 }}>
+                <label style={{ display: 'block', fontSize: 12.5, fontWeight: 600, marginBottom: 6, color: '#CBD5E1' }}>
                   Nom complet
                 </label>
                 <div style={{ position: 'relative' }}>
                   <User
                     size={16}
-                    style={{ position: 'absolute', left: 11, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }}
+                    color="#64748B"
+                    style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)' }}
                   />
                   <input
                     type="text"
                     required
                     minLength={2}
                     className="input"
-                    style={{ width: '100%', paddingLeft: 36 }}
+                    style={{ width: '100%', paddingLeft: 38, height: 42 }}
                     placeholder="Ex: Ahmed Benali"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
@@ -135,19 +297,20 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
             )}
 
             <div>
-              <label style={{ display: 'block', fontSize: 12.5, fontWeight: 600, marginBottom: 6 }}>
+              <label style={{ display: 'block', fontSize: 12.5, fontWeight: 600, marginBottom: 6, color: '#CBD5E1' }}>
                 Adresse e-mail
               </label>
               <div style={{ position: 'relative' }}>
                 <Mail
                   size={16}
-                  style={{ position: 'absolute', left: 11, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }}
+                  color="#64748B"
+                  style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)' }}
                 />
                 <input
                   type="email"
                   required
                   className="input"
-                  style={{ width: '100%', paddingLeft: 36 }}
+                  style={{ width: '100%', paddingLeft: 38, height: 42 }}
                   placeholder="etudiant@universite.edu"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -156,20 +319,21 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: 12.5, fontWeight: 600, marginBottom: 6 }}>
+              <label style={{ display: 'block', fontSize: 12.5, fontWeight: 600, marginBottom: 6, color: '#CBD5E1' }}>
                 Mot de passe
               </label>
               <div style={{ position: 'relative' }}>
                 <Lock
                   size={16}
-                  style={{ position: 'absolute', left: 11, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }}
+                  color="#64748B"
+                  style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)' }}
                 />
                 <input
                   type="password"
                   required
                   minLength={6}
                   className="input"
-                  style={{ width: '100%', paddingLeft: 36 }}
+                  style={{ width: '100%', paddingLeft: 38, height: 42 }}
                   placeholder="Minimum 6 caractères"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -179,18 +343,56 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
 
             <button
               type="submit"
-              className="btn btn-primary"
+              className="btn dzss-cta-btn"
               disabled={loading}
-              style={{ width: '100%', padding: '11px 16px', marginTop: 6, fontSize: 14.5 }}
+              style={{ height: 46, marginTop: 4, fontSize: 15, fontWeight: 700 }}
             >
               {loading
                 ? 'Traitement…'
                 : mode === 'register'
                   ? 'Créer mon compte et accéder au solveur'
                   : 'Se connecter au solveur'}
-              <ArrowRight size={16} />
+              <ArrowRight size={17} />
             </button>
           </form>
+
+          <div style={{ textAlign: 'center', marginTop: 14, fontSize: 12.5, color: '#94A3B8' }}>
+            {mode === 'register' ? 'Déjà inscrit ? ' : 'Pas encore de compte ? '}
+            <button
+              type="button"
+              onClick={() => {
+                setMode(mode === 'register' ? 'login' : 'register')
+                setError(null)
+              }}
+              style={{
+                background: 'none',
+                border: 'none',
+                color: '#38BDF8',
+                cursor: 'pointer',
+                fontWeight: 600,
+                padding: 0,
+              }}
+            >
+              {mode === 'register' ? 'Se connecter' : 'Créer un compte'}
+            </button>
+          </div>
+
+          <div
+            style={{
+              marginTop: 16,
+              paddingTop: 12,
+              borderTop: '1px solid rgba(255,255,255,0.08)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 8,
+              fontSize: 12,
+              color: '#94A3B8',
+            }}
+          >
+            <ShieldCheck size={15} color="#2DD4BF" />
+            <span>Connexion sécurisée via ENT Universitaire</span>
+          </div>
         </div>
       </div>
     </div>

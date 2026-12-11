@@ -1,8 +1,73 @@
-import { BookOpen } from 'lucide-react'
+import { BookOpen, PlayCircle } from 'lucide-react'
 
 export function DocumentationPage() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+      {/* Section Vidéo & Histoire de la méthode du Simplexe */}
+      <div className="card">
+        <div className="card-header">
+          <div>
+            <h2 className="card-title">
+              <PlayCircle size={18} color="var(--accent-primary)" /> Histoire de la méthode du Simplexe
+            </h2>
+            <p className="card-subtitle">
+              Découvrez les origines de la programmation linéaire, de George Dantzig (1947) aux applications modernes.
+            </p>
+          </div>
+        </div>
+
+        <div className="grid-2" style={{ alignItems: 'start' }}>
+          <div
+            style={{
+              position: 'relative',
+              width: '100%',
+              paddingBottom: '56.25%',
+              borderRadius: 14,
+              overflow: 'hidden',
+              border: '1px solid var(--border-color)',
+              backgroundColor: 'rgba(6, 12, 30, 0.7)',
+            }}
+          >
+            <iframe
+              src="https://www.youtube.com/embed/M8POtpPtQZc"
+              title="Histoire et principe de la méthode du Simplexe"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                border: 0,
+              }}
+            />
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 13.5, lineHeight: 1.6 }}>
+            <div style={{ fontWeight: 700, fontSize: 15, color: 'var(--accent-primary)' }}>
+              Repères historiques clés
+            </div>
+            <ul style={{ margin: 0, paddingLeft: 18, color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <li>
+                <strong>1939 — Leonid Kantorovitch :</strong> formule les premiers problèmes d&apos;optimisation linéaire pour la planification industrielle.
+              </li>
+              <li>
+                <strong>1947 — George B. Dantzig :</strong> invente l&apos;<strong>algorithme du simplexe</strong> pour l&apos;US Air Force afin d&apos;optimiser la logistique et le ravitaillement.
+              </li>
+              <li>
+                <strong>1972 — Klee &amp; Minty :</strong> démontrent que le simplexe peut être exponentiel dans le pire cas, tout en restant ultra-rapide en pratique.
+              </li>
+              <li>
+                <strong>1975 — Prix Nobel d&apos;Économie :</strong> attribué à Kantorovitch et Koopmans pour leurs travaux sur l&apos;allocation optimale des ressources.
+              </li>
+              <li>
+                <strong>1984 — Narendra Karmarkar :</strong> introduit les méthodes de points intérieurs, complétant le simplexe pour les très grands systèmes.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
       <div className="card">
         <div className="card-header">
           <div>
