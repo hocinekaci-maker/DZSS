@@ -49,8 +49,65 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
 
   return (
     <div className="auth-shell dzss-auth-shell">
-      <div className="auth-bg-grid" />
       <div className="dzss-aurora-center" aria-hidden="true" />
+      {/* 3D Perspective Floor Grid + Golden Simplex Nodes */}
+      <svg
+        className="dzss-perspective-bg"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMax slice"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="floorFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#2DD4BF" stopOpacity="0" />
+            <stop offset="45%" stopColor="#2DD4BF" stopOpacity="0.14" />
+            <stop offset="100%" stopColor="#2DD4BF" stopOpacity="0.24" />
+          </linearGradient>
+          <filter id="goldGlow">
+            <feGaussianBlur stdDeviation="3.5" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        {/* Perspective grid lines */}
+        <g stroke="url(#floorFade)" strokeWidth="1">
+          <line x1="720" y1="360" x2="-200" y2="900" />
+          <line x1="720" y1="360" x2="100" y2="900" />
+          <line x1="720" y1="360" x2="360" y2="900" />
+          <line x1="720" y1="360" x2="580" y2="900" />
+          <line x1="720" y1="360" x2="720" y2="900" />
+          <line x1="720" y1="360" x2="860" y2="900" />
+          <line x1="720" y1="360" x2="1080" y2="900" />
+          <line x1="720" y1="360" x2="1340" y2="900" />
+          <line x1="720" y1="360" x2="1640" y2="900" />
+          <line x1="120" y1="520" x2="1320" y2="520" />
+          <line x1="60" y1="590" x2="1380" y2="590" />
+          <line x1="0" y1="670" x2="1440" y2="670" />
+          <line x1="0" y1="765" x2="1440" y2="765" />
+          <line x1="0" y1="865" x2="1440" y2="865" />
+        </g>
+        {/* Golden simplex graph edges */}
+        <g stroke="#FBBF24" strokeOpacity="0.45" strokeWidth="1.4" filter="url(#goldGlow)">
+          <line x1="420" y1="620" x2="590" y2="565" />
+          <line x1="590" y1="565" x2="735" y2="635" />
+          <line x1="735" y1="635" x2="885" y2="580" />
+          <line x1="885" y1="580" x2="1040" y2="650" />
+          <line x1="520" y1="720" x2="735" y2="635" />
+          <line x1="735" y1="635" x2="910" y2="745" />
+        </g>
+        {/* Glowing golden vertices */}
+        <g fill="#FDE68A" filter="url(#goldGlow)">
+          <circle cx="420" cy="620" r="4" />
+          <circle cx="590" cy="565" r="4.5" />
+          <circle cx="735" cy="635" r="5" />
+          <circle cx="885" cy="580" r="4.5" />
+          <circle cx="1040" cy="650" r="4" />
+          <circle cx="520" cy="720" r="3.5" />
+          <circle cx="910" cy="745" r="4" />
+        </g>
+      </svg>
 
       {/* Top Navigation Bar */}
       <header className="dzss-topbar">
