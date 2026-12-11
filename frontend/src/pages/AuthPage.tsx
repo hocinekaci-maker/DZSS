@@ -214,8 +214,8 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
 
         <nav className="dzss-topbar-links" aria-label="Aperçu plateforme">
           {(lang === 'FR'
-            ? ['Solveur', 'Visualisation 3D', 'Matrices & Pivots', 'Documentation', 'Espace Académique']
-            : ['Solver', '3D Visualization', 'Matrices & Pivots', 'Documentation', 'Academic Space']
+            ? ['Solveur', 'Visualisation 2D', 'Matrices & Pivots', 'Documentation', 'Espace Académique']
+            : ['Solver', '2D Visualization', 'Matrices & Pivots', 'Documentation', 'Academic Space']
           ).map((item) => (
             <button
               key={item}
@@ -296,7 +296,7 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
               <Grid3X3 size={13} color="#2DD4BF" /> Matrices &amp; Pivotement
             </span>
             <span className="dzss-feat-pill">
-              <Triangle size={13} color="#A78BFA" /> Polytope 3D Interactif
+              <Triangle size={13} color="#A78BFA" /> {lang === 'FR' ? 'Polygone 2D Interactif' : 'Interactive 2D Polygon'}
             </span>
             <span className="dzss-feat-pill">
               <FileText size={13} color="#FBBF24" /> Rapport PDF (FR / EN)
