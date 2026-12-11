@@ -8,10 +8,12 @@ import {
   Grid3X3,
   Lock,
   Mail,
+  Menu,
   ShieldCheck,
   Sparkles,
   Triangle,
   User,
+  X,
 } from 'lucide-react'
 import { setStoredToken, simplexApi } from '../services/api'
 import type { UserProfile } from '../types/simplex'
@@ -97,6 +99,7 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [lang, setLang] = useState<'FR' | 'EN'>('FR')
+  const [mobileNavOpen, setMobileNavOpen] = useState(false)
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
@@ -250,13 +253,51 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
             href="https://www.ummto.dz/"
             target="_blank"
             rel="noopener noreferrer"
-            className="dzss-univ-btn"
+            className="dzss-univ-btn dzss-desktop-only"
             style={{ textDecoration: 'none' }}
           >
             {lang === 'FR' ? 'Accès Université [DZ]' : 'University Access [DZ]'} <ArrowUpRight size={13} />
           </a>
+          <button
+            type="button"
+            className="dzss-hamburger-btn"
+            aria-label={mobileNavOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            onClick={() => setMobileNavOpen((v) => !v)}
+          >
+            {mobileNavOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
       </header>
+
+      {mobileNavOpen && (
+        <div className="dzss-mobile-menu">
+          {(lang === 'FR'
+            ? ['Solveur', 'Visualisation 2D', 'Matrices & Pivots', 'Documentation', 'Espace Académique']
+            : ['Solver', '2D Visualization', 'Matrices & Pivots', 'Documentation', 'Academic Space']
+          ).map((item) => (
+            <button
+              key={item}
+              type="button"
+              className="dzss-mobile-menu-item"
+              onClick={() => {
+                setMode('login')
+                setMobileNavOpen(false)
+              }}
+            >
+              {item}
+            </button>
+          ))}
+          <a
+            href="https://www.ummto.dz/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="dzss-univ-btn"
+            style={{ textDecoration: 'none', justifyContent: 'center', marginTop: 6 }}
+          >
+            {lang === 'FR' ? 'Accès Université [DZ]' : 'University Access [DZ]'} <ArrowUpRight size={13} />
+          </a>
+        </div>
+      )}
 
       {/* Main 3-Column Hero + Crystal Polytope + Auth Card */}
       <div className="dzss-auth-main">
