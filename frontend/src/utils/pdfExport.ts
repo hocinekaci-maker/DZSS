@@ -40,14 +40,17 @@ function asciiSafe(text: string): string {
 }
 
 function addHeader(doc: jsPDF, title: string, subtitle: string) {
-  doc.setFillColor(15, 23, 42)
-  doc.rect(0, 0, doc.internal.pageSize.getWidth(), 26, 'F')
+  const pageW = doc.internal.pageSize.getWidth()
+  doc.setFillColor(6, 17, 23)
+  doc.rect(0, 0, pageW, 26, 'F')
+  doc.setFillColor(45, 212, 191)
+  doc.rect(0, 26, pageW, 1.5, 'F')
   doc.setTextColor(255, 255, 255)
   doc.setFontSize(14)
   doc.text(asciiSafe(title), 14, 12)
   doc.setFontSize(9.5)
   doc.setTextColor(148, 163, 184)
-  doc.text(asciiSafe(subtitle), 14, 19)
+  doc.text(asciiSafe(subtitle), 14, 19.5)
   doc.setTextColor(15, 23, 42)
 }
 
@@ -282,11 +285,14 @@ function ensureSpace(doc: jsPDF, y: number, needed = 28): number {
 function addSectionTitle(doc: jsPDF, y: number, title: string): number {
   y = ensureSpace(doc, y, 22)
   const pageW = doc.internal.pageSize.getWidth()
-  doc.setFillColor(241, 245, 249)
-  doc.roundedRect(14, y - 5, pageW - 28, 9, 2, 2, 'F')
+  doc.setFillColor(236, 253, 245)
+  doc.roundedRect(14, y - 5, pageW - 28, 9.5, 2, 2, 'F')
+  doc.setFillColor(16, 185, 129)
+  doc.rect(14, y - 5, 3, 9.5, 'F')
   doc.setFontSize(11)
+  doc.setTextColor(6, 78, 59)
+  doc.text(asciiSafe(title), 20, y + 1.5)
   doc.setTextColor(15, 23, 42)
-  doc.text(asciiSafe(title), 17, y + 1.5)
   return y + 10
 }
 
@@ -470,11 +476,75 @@ export function exportResultsPdf(
     )
   }
 
-  // --- Etape 4 : Resultat final & Analyse ---
+  // --- Etape 4 : Resolution graphique 2D (si 2 variables) ---
+  if (problem.objective_coefficients.length === 2 && solution.decision_variables) {
+    y = addSectionTitle(
+      doc,
+      y + 2,
+      isFr ? '4. Resolution Graphique 2D (Demi-plans & Optimum)' : '4. 2D Graphical Resolution',
+    )
+    y = ensureSpace(doc, y, 76)
+    const gx = 24
+    const gy = y + 4
+    const gw = 92
+    const gh = 62
+    // Cadre du graphique
+    doc.setFillColor(248, 250, 252)
+    doc.setDrawColor(203, 213, 225)
+    doc.roundedRect(gx - 6, gy - 4, gw + 18, gh + 14, 2, 2, 'FD')
+    // Axes
+    doc.setDrawColor(71, 85, 105)
+    doc.setLineWidth(0.5)
+    doc.line(gx, gy + gh, gx + gw, gy + gh)
+    doc.line(gx, gy, gx, gy + gh)
+
+    const vals = Object.values(solution.decision_variables)
+    const optX = vals[0] ?? 0
+    const optY = vals[1] ?? 0
+    const maxCoord = Math.max(10, optX * 1.4, optY * 1.4)
+    const toPxX = (vx: number) => gx + Math.max(0, Math.min(gw, (vx / maxCoord) * gw))
+    const toPxY = (vy: number) => gy + gh - Math.max(0, Math.min(gh, (vy / maxCoord) * gh))
+
+    // Droites de contraintes
+    doc.setDrawColor(59, 130, 246)
+    doc.setLineWidth(0.35)
+    problem.constraints.slice(0, 8).forEach((c) => {
+      const a1 = c.coefficients[0] ?? 0
+      const a2 = c.coefficients[1] ?? 0
+      if (Math.abs(a1) > 1e-9 && Math.abs(a2) > 1e-9) {
+        doc.line(toPxX(c.rhs / a1), toPxY(0), toPxX(0), toPxY(c.rhs / a2))
+      } else if (Math.abs(a1) > 1e-9) {
+        const px = toPxX(c.rhs / a1)
+        doc.line(px, gy, px, gy + gh)
+      } else if (Math.abs(a2) > 1e-9) {
+        const py = toPxY(c.rhs / a2)
+        doc.line(gx, py, gx + gw, py)
+      }
+    })
+
+    // Point optimal
+    const pxOpt = toPxX(optX)
+    const pyOpt = toPxY(optY)
+    doc.setFillColor(16, 185, 129)
+    doc.circle(pxOpt, pyOpt, 2.2, 'F')
+    doc.setFontSize(8.5)
+    doc.setTextColor(6, 78, 59)
+    doc.text(
+      asciiSafe(`Optimum (${fmtNum(optX)}, ${fmtNum(optY)}) -> Z* = ${fmtNum(solution.optimal_objective_value)}`),
+      gx + gw + 18,
+      gy + 16,
+    )
+    doc.setTextColor(15, 23, 42)
+    doc.text(varNames[0] ?? 'x1', gx + gw + 2, gy + gh + 1)
+    doc.text(varNames[1] ?? 'x2', gx - 4, gy - 1)
+    y = gy + gh + 16
+  }
+
+  // --- Etape 5 : Resultat final & Analyse ---
   y = addSectionTitle(
     doc,
     y + 2,
-    isFr ? '4. Solution optimale et analyse des contraintes' : '4. Optimal Solution & Constraint Analysis',
+    isFr ? '5. Solution optimale et analyse des contraintes' : '5. Optimal Solution & Constraint Analysis',
   )
 
   if (solution.decision_variables) {

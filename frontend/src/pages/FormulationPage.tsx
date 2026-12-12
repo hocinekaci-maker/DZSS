@@ -5,7 +5,6 @@ import {
   ClipboardPaste,
   FileSpreadsheet,
   Plus,
-  RefreshCw,
   Sparkles,
   Trash2,
   Wand2,
@@ -78,19 +77,21 @@ function parseCsvOrTextModel(rawText: string): LPProblemInput {
   }
 
   const objTokens = splitRow(lines[startIdx]).filter((t) => t !== '')
-  const firstToken = (objTokens[0] ?? '').toLowerCase()
   let optType: 'max' | 'min' = 'max'
-  let coefStart = 0
-  if (firstToken === 'max' || firstToken === 'maximize' || firstToken === 'maximiser' || firstToken === 'z') {
-    optType = 'max'
-    coefStart = 1
-  } else if (firstToken === 'min' || firstToken === 'minimize' || firstToken === 'minimiser') {
+  const objJoined = objTokens.slice(0, 3).join(' ').toLowerCase()
+  if (objJoined.includes('min')) {
     optType = 'min'
-    coefStart = 1
   }
 
-  const objCoefs = objTokens.slice(coefStart).map((v) => Number(v.replace(',', '.')))
-  if (objCoefs.length < 1 || objCoefs.length > 1000 || objCoefs.some((v) => !Number.isFinite(v))) {
+  // Extraire tous les coefficients numériques de la ligne objectif (en ignorant labels/opérateurs/tirets)
+  const objCoefs: number[] = []
+  for (const tok of objTokens) {
+    const cleanedTok = tok.replace(',', '.')
+    if (cleanedTok !== '' && Number.isFinite(Number(cleanedTok))) {
+      objCoefs.push(Number(cleanedTok))
+    }
+  }
+  if (objCoefs.length < 1 || objCoefs.length > 1000) {
     throw new Error('Ligne objectif invalide. Format attendu : max, c1, c2, ..., cn (ou c1, c2, ..., cn).')
   }
 
@@ -138,12 +139,9 @@ function parseCsvOrTextModel(rawText: string): LPProblemInput {
 export function FormulationPage({
   problem,
   standardForm,
-  examples,
   loading,
   error,
   onChangeProblem,
-  onSelectExample,
-  onTransformOnly,
   onSolve,
   onSolveProblem,
 }: FormulationPageProps) {
@@ -219,7 +217,13 @@ export function FormulationPage({
     if (!file) return
     try {
       const content = await file.text()
-      const imported = parseCsvOrTextModel(content)
+      let imported: LPProblemInput
+      try {
+        imported = parseCsvOrTextModel(content)
+      } catch {
+        const parsed = await simplexApi.parseText(content)
+        imported = parsed.problem
+      }
       onChangeProblem(imported)
       setLocalValidationError(null)
       setImportNotice(
@@ -600,37 +604,6 @@ export function FormulationPage({
             </p>
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
-            {examples.length > 0 && (
-              <select
-                className="select"
-                aria-label="Charger un exemple rapide"
-                value=""
-                onChange={(e) => {
-                  const found = examples.find((ex) => ex.id === e.target.value)
-                  if (found) onSelectExample(found)
-                }}
-              >
-                <option value="" disabled>
-                  Charger un exemple…
-                </option>
-                {examples.map((ex) => (
-                  <option key={ex.id} value={ex.id}>
-                    {ex.title}
-                  </option>
-                ))}
-              </select>
-            )}
-            <button
-              type="button"
-              className="btn"
-              disabled={loading}
-              onClick={() => {
-                if (validateBeforeAction()) onTransformOnly()
-              }}
-            >
-              <RefreshCw size={15} />
-              Voir forme standard
-            </button>
             <button
               type="button"
               className="btn btn-primary"
