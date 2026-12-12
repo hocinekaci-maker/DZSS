@@ -3,7 +3,6 @@ import {
   AlertCircle,
   Calculator,
   ClipboardPaste,
-  FileDown,
   FileSpreadsheet,
   Plus,
   RefreshCw,
@@ -51,10 +50,8 @@ function parseCsvOrTextModel(rawText: string): LPProblemInput {
     return parsed
   }
 
-  // Format CSV / Excel (séparateur , ; ou tabulation)
-  // Ligne 1 : max|min, c1, c2, ..., cn
-  // Lignes suivantes : a1, a2, ..., an, <=|>=|=, rhs
-  const lines = trimmed
+  const cleanText = rawText.replace(/^\uFEFF/, '').trim()
+  const lines = cleanText
     .split(/\r?\n/)
     .map((l) => l.trim())
     .filter((l) => l.length > 0 && !l.startsWith('#'))
@@ -63,17 +60,28 @@ function parseCsvOrTextModel(rawText: string): LPProblemInput {
     throw new Error('Le fichier CSV doit contenir au moins 2 lignes (objectif + 1 contrainte).')
   }
 
+  // Détecter le séparateur principal (; ou tabulation ou ,)
+  const sample = lines[0]
+  const sep = sample.includes(';') ? ';' : sample.includes('\t') ? '\t' : ','
   const splitRow = (line: string) =>
     line
-      .split(/[,;\t]+/)
-      .map((s) => s.trim())
-      .filter((s) => s.length > 0)
+      .split(sep)
+      .map((s) => s.trim().replace(/^"|"$/g, ''))
+      .filter((s, idx, arr) => !(s === '' && idx === arr.length - 1))
 
-  const objTokens = splitRow(lines[0])
-  const firstToken = objTokens[0].toLowerCase()
+  // Ignorer une éventuelle ligne d'en-tête textuelle (ex: Variable, x1, x2, ...)
+  let startIdx = 0
+  const firstRowTokens = splitRow(lines[0])
+  const numericCount = firstRowTokens.filter((t) => t !== '' && Number.isFinite(Number(t.replace(',', '.')))).length
+  if (numericCount === 0 && lines.length >= 3) {
+    startIdx = 1
+  }
+
+  const objTokens = splitRow(lines[startIdx]).filter((t) => t !== '')
+  const firstToken = (objTokens[0] ?? '').toLowerCase()
   let optType: 'max' | 'min' = 'max'
   let coefStart = 0
-  if (firstToken === 'max' || firstToken === 'maximize' || firstToken === 'maximiser') {
+  if (firstToken === 'max' || firstToken === 'maximize' || firstToken === 'maximiser' || firstToken === 'z') {
     optType = 'max'
     coefStart = 1
   } else if (firstToken === 'min' || firstToken === 'minimize' || firstToken === 'minimiser') {
@@ -83,33 +91,35 @@ function parseCsvOrTextModel(rawText: string): LPProblemInput {
 
   const objCoefs = objTokens.slice(coefStart).map((v) => Number(v.replace(',', '.')))
   if (objCoefs.length < 1 || objCoefs.length > 1000 || objCoefs.some((v) => !Number.isFinite(v))) {
-    throw new Error('Ligne 1 (objectif) invalide. Format attendu : max, c1, c2, ..., cn')
+    throw new Error('Ligne objectif invalide. Format attendu : max, c1, c2, ..., cn (ou c1, c2, ..., cn).')
   }
 
   const nVars = objCoefs.length
   const constraints: ConstraintInput[] = []
 
-  for (let i = 1; i < lines.length; i++) {
-    const cols = splitRow(lines[i])
-    if (cols.length < nVars + 2) {
+  for (let i = startIdx + 1; i < lines.length; i++) {
+    const cols = splitRow(lines[i]).filter((t) => t !== '')
+    // Accepter un label optionnel en colonne 0 (ex: C1, ...)
+    const offset = cols.length === nVars + 3 ? 1 : 0
+    if (cols.length < nVars + 2 + offset) {
       throw new Error(
         `Ligne ${i + 1} : attendu ${nVars} coefficients + opérateur (<=, >=, =) + second membre.`,
       )
     }
-    const coefs = cols.slice(0, nVars).map((v) => Number(v.replace(',', '.')))
-    const opRaw = cols[nVars]
-    const rhs = Number(cols[nVars + 1].replace(',', '.'))
+    const coefs = cols.slice(offset, offset + nVars).map((v) => Number(v.replace(',', '.')))
+    const opNorm = cols[offset + nVars].replace('≤', '<=').replace('≥', '>=')
+    const rhs = Number(cols[offset + nVars + 1].replace(',', '.'))
     if (coefs.some((v) => !Number.isFinite(v)) || !Number.isFinite(rhs)) {
       throw new Error(`Ligne ${i + 1} : valeur numérique invalide.`)
     }
-    if (opRaw !== '<=' && opRaw !== '>=' && opRaw !== '=') {
-      throw new Error(`Ligne ${i + 1} : opérateur "${opRaw}" invalide (utilisez <=, >= ou =).`)
+    if (opNorm !== '<=' && opNorm !== '>=' && opNorm !== '=') {
+      throw new Error(`Ligne ${i + 1} : opérateur "${opNorm}" invalide (utilisez <=, >= ou =).`)
     }
     constraints.push({
       coefficients: coefs,
-      operator: opRaw,
+      operator: opNorm,
       rhs,
-      name: `C${i}`,
+      name: offset === 1 ? cols[0] : `C${constraints.length + 1}`,
     })
   }
 
@@ -262,17 +272,6 @@ export function FormulationPage({
       `Modèle aléatoire généré automatiquement : ${nv} variables, ${mc} contraintes (réalisable à l'origine).`,
     )
     setShowImportPanel(false)
-  }
-
-  const handleDownloadCsvTemplate = () => {
-    const header = `max, 4, 3, 5\n1, 1, 2, <=, 40\n2, 1, 1, <=, 60\n`
-    const blob = new Blob([header], { type: 'text/csv;charset=utf-8;' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = 'modele_simplexe.csv'
-    a.click()
-    URL.revokeObjectURL(url)
   }
 
   const addConstraint = () => {
@@ -481,14 +480,6 @@ export function FormulationPage({
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 12, alignItems: 'center' }}>
           <button
             type="button"
-            className="btn btn-sm"
-            disabled={nlParsing || loading}
-            onClick={() => handleParseTextProblem(false)}
-          >
-            <Wand2 size={14} /> {nlParsing ? 'Analyse…' : 'Transformer en variables & contraintes'}
-          </button>
-          <button
-            type="button"
             className="btn btn-sm btn-primary"
             disabled={nlParsing || loading}
             onClick={() => handleParseTextProblem(true)}
@@ -541,16 +532,6 @@ export function FormulationPage({
               onClick={() => fileInputRef.current?.click()}
             >
               <FileSpreadsheet size={14} /> Importer fichier CSV / JSON
-            </button>
-            <button
-              type="button"
-              className="btn btn-sm"
-              onClick={() => setShowImportPanel((v) => !v)}
-            >
-              <ClipboardPaste size={14} /> {showImportPanel ? 'Fermer panneau' : 'Coller / Générer (N=100…)'}
-            </button>
-            <button type="button" className="btn btn-sm" onClick={handleDownloadCsvTemplate}>
-              <FileDown size={14} /> Modèle CSV
             </button>
           </div>
         </div>

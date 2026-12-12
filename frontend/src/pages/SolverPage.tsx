@@ -7,10 +7,7 @@ import {
   ChevronRight,
   FastForward,
   FileDown,
-  GraduationCap,
   Layers,
-  Pause,
-  Play,
   RotateCcw,
   StepForward,
 } from 'lucide-react'
@@ -41,7 +38,7 @@ export function SolverPage({
   const [execMode, setExecMode] = useState<'auto' | 'step'>('step')
   const [currentIdx, setCurrentIdx] = useState(0)
   const [isPlaying, setIsPlaying] = useState(false)
-  const [learningMode, setLearningMode] = useState(false)
+  const [learningMode] = useState(false)
   const [quizRevealed, setQuizRevealed] = useState(true)
 
   useEffect(() => {
@@ -192,16 +189,6 @@ export function SolverPage({
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 <button
                   type="button"
-                  className={`btn btn-sm ${learningMode ? 'btn-primary' : ''}`}
-                  onClick={() => {
-                    setIsPlaying(false)
-                    setLearningMode((v) => !v)
-                  }}
-                >
-                  <GraduationCap size={14} /> Mode apprentissage {learningMode ? '(actif)' : ''}
-                </button>
-                <button
-                  type="button"
                   className={`btn btn-sm ${execMode === 'auto' ? 'btn-primary' : ''}`}
                   onClick={() => {
                     setExecMode('auto')
@@ -330,15 +317,6 @@ export function SolverPage({
                   }}
                 >
                   <ChevronLeft size={14} /> Précédente
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-sm"
-                  disabled={currentIdx >= totalSteps - 1 || learningMode}
-                  onClick={() => setIsPlaying((p) => !p)}
-                >
-                  {isPlaying ? <Pause size={14} /> : <Play size={14} />}
-                  {isPlaying ? 'Pause' : 'Auto-lecture'}
                 </button>
                 <button
                   type="button"

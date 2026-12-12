@@ -9,7 +9,11 @@ import type {
   UserProfile,
 } from '../types/simplex'
 
-const API_BASE = import.meta.env.VITE_API_URL ?? ''
+const DEFAULT_REMOTE_API = 'https://simplexlab.onrender.com'
+const _host = typeof window !== 'undefined' ? window.location.hostname : ''
+const _isLocalOrRender =
+  _host === 'localhost' || _host === '127.0.0.1' || _host.endsWith('.onrender.com')
+const API_BASE = import.meta.env.VITE_API_URL ?? (_isLocalOrRender ? '' : DEFAULT_REMOTE_API)
 const TOKEN_KEY = 'simplexlab_token'
 
 export function getStoredToken(): string | null {
