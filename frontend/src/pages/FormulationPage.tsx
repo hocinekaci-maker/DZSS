@@ -456,6 +456,39 @@ export function FormulationPage({
             saisissez manuellement : chaque étape est visible, expliquée et vérifiable.
           </p>
         </div>
+
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'flex-end',
+            gap: 10,
+            flexWrap: 'wrap',
+            marginTop: 18,
+            paddingTop: 14,
+            borderTop: '1px solid var(--border-color)',
+          }}
+        >
+          <button
+            type="button"
+            className="btn"
+            disabled={loading}
+            onClick={handleResetProblem}
+            title="Réinitialiser les variables et contraintes"
+          >
+            <Trash2 size={15} /> Réinitialiser
+          </button>
+          <button
+            type="button"
+            className="btn btn-primary"
+            disabled={loading}
+            onClick={() => {
+              if (validateBeforeAction()) onSolve()
+            }}
+          >
+            <Calculator size={15} />
+            {loading ? 'Résolution…' : 'Résoudre par le simplexe'}
+          </button>
+        </div>
       </div>
 
       {/* Assistant Texte -> Variables & Contraintes */}
@@ -636,28 +669,6 @@ export function FormulationPage({
             <p className="card-subtitle">
               Modèle actif : {nVars} variable(s), {problem.constraints.length} contrainte(s).
             </p>
-          </div>
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
-            <button
-              type="button"
-              className="btn"
-              disabled={loading}
-              onClick={handleResetProblem}
-              title="Réinitialiser les variables et contraintes"
-            >
-              <Trash2 size={15} /> Réinitialiser
-            </button>
-            <button
-              type="button"
-              className="btn btn-primary"
-              disabled={loading}
-              onClick={() => {
-                if (validateBeforeAction()) onSolve()
-              }}
-            >
-              <Calculator size={15} />
-              {loading ? 'Résolution…' : 'Résoudre par le simplexe'}
-            </button>
           </div>
         </div>
 
@@ -952,6 +963,39 @@ export function FormulationPage({
               <strong>{nVars}</strong> variables et <strong>{problem.constraints.length}</strong> contraintes.
             </div>
           )}
+        </div>
+
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'flex-end',
+            gap: 10,
+            flexWrap: 'wrap',
+            marginTop: 18,
+            paddingTop: 14,
+            borderTop: '1px solid var(--border-color)',
+          }}
+        >
+          <button
+            type="button"
+            className="btn"
+            disabled={loading}
+            onClick={handleResetProblem}
+            title="Réinitialiser les variables et contraintes"
+          >
+            <Trash2 size={15} /> Réinitialiser
+          </button>
+          <button
+            type="button"
+            className="btn btn-primary"
+            disabled={loading}
+            onClick={() => {
+              if (validateBeforeAction()) onSolve()
+            }}
+          >
+            <Calculator size={15} />
+            {loading ? 'Résolution…' : 'Résoudre par le simplexe'}
+          </button>
         </div>
       </div>
 

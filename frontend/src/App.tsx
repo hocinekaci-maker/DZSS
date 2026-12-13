@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AlertCircle, Calculator, Menu, TrendingUp } from 'lucide-react'
+import { AlertCircle, Menu } from 'lucide-react'
 import { Sidebar } from './components/Sidebar'
 import { SupportChatWidget } from './components/SupportChatWidget'
 import { WorkflowStepper } from './components/WorkflowStepper'
@@ -214,27 +214,7 @@ export function App() {
             <div className="topbar-title">{PAGE_TITLES[currentPage]}</div>
           </div>
 
-          <div className="topbar-actions">
-            {isTwoVar && (
-              <button
-                type="button"
-                className="btn btn-sm"
-                disabled={loading}
-                onClick={() => runFullSolve(problem, 'graphical')}
-              >
-                <TrendingUp size={15} /> Graphique 2D
-              </button>
-            )}
-            <button
-              type="button"
-              className="btn btn-sm btn-primary"
-              disabled={loading}
-              onClick={() => runFullSolve(problem, 'solver')}
-            >
-              <Calculator size={15} />
-              {loading ? 'Calcul…' : 'Résoudre'}
-            </button>
-          </div>
+          <div className="topbar-actions" />
         </header>
 
         <WorkflowStepper
