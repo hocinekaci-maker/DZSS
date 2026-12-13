@@ -147,7 +147,7 @@ export function FormulationPage({
 }: FormulationPageProps) {
   const [localValidationError, setLocalValidationError] = useState<string | null>(null)
   const [importNotice, setImportNotice] = useState<string | null>(null)
-  const [showAdvanced, setShowAdvanced] = useState(false)
+  const [showAdvanced] = useState(false)
   const [showImportPanel, setShowImportPanel] = useState(false)
   const [pasteText, setPasteText] = useState('')
   const [genVars, setGenVars] = useState(100)
