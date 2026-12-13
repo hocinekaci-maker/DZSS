@@ -38,7 +38,6 @@ def list_examples() -> list[ExampleProblem]:
 @router.post("/standard-form", response_model=StandardFormResponse)
 def get_standard_form(
     problem: LPProblemInput,
-    _user: UserProfile = Depends(get_current_user),
 ) -> StandardFormResponse:
     """Transforme le problème formulé (P₀) en forme standard (P₁) étape par étape."""
     try:
@@ -50,7 +49,6 @@ def get_standard_form(
 @router.post("/solve", response_model=SimplexResultResponse)
 def solve_problem(
     problem: LPProblemInput,
-    _user: UserProfile = Depends(get_current_user),
 ) -> SimplexResultResponse:
     """Résout le problème de programmation linéaire via l'algorithme du simplexe en deux phases."""
     try:
@@ -62,7 +60,6 @@ def solve_problem(
 @router.post("/graphical", response_model=GraphicalResponse)
 def solve_graphical(
     problem: LPProblemInput,
-    _user: UserProfile = Depends(get_current_user),
 ) -> GraphicalResponse:
     """Calcule la représentation graphique 2D et la région réalisable exacte."""
     try:
@@ -74,7 +71,6 @@ def solve_graphical(
 @router.post("/parse-text", response_model=ParseTextResponse)
 def parse_text_problem(
     payload: ParseTextRequest,
-    _user: UserProfile = Depends(get_current_user),
 ) -> ParseTextResponse:
     """Convertit un problème linéaire en texte (équations ou énoncé) en formulation structurée."""
     try:

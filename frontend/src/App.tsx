@@ -51,6 +51,7 @@ const PAGE_TITLES: Record<AppPage, string> = {
 export function App() {
   const [user, setUser] = useState<UserProfile | null>(null)
   const [authChecking, setAuthChecking] = useState(true)
+  const [showAuthModal, setShowAuthModal] = useState(false)
   const [currentPage, setCurrentPage] = useState<AppPage>('dashboard')
   const [theme, setTheme] = useState<'light' | 'dark'>('dark')
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -165,8 +166,16 @@ export function App() {
     )
   }
 
-  if (!user) {
-    return <AuthPage onAuthenticated={(profile) => setUser(profile)} />
+  if (showAuthModal) {
+    return (
+      <AuthPage
+        onAuthenticated={(profile) => {
+          setUser(profile)
+          setShowAuthModal(false)
+        }}
+        onContinueAsGuest={() => setShowAuthModal(false)}
+      />
+    )
   }
 
   const isTwoVar = problem.objective_coefficients.length === 2
@@ -184,6 +193,7 @@ export function App() {
         mobileOpen={mobileOpen}
         onCloseMobile={() => setMobileOpen(false)}
         user={user}
+        onOpenAuth={() => setShowAuthModal(true)}
         onLogout={handleLogout}
       />
 

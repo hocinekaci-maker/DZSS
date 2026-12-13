@@ -24,7 +24,8 @@ interface SidebarProps {
   isTwoVar: boolean
   mobileOpen: boolean
   onCloseMobile: () => void
-  user: UserProfile
+  user: UserProfile | null
+  onOpenAuth: () => void
   onLogout: () => void
 }
 
@@ -55,6 +56,7 @@ export function Sidebar({
   mobileOpen,
   onCloseMobile,
   user,
+  onOpenAuth,
   onLogout,
 }: SidebarProps) {
   const handleSelect = (page: AppPage) => {

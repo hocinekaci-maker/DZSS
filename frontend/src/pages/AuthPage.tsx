@@ -20,6 +20,7 @@ import type { UserProfile } from '../types/simplex'
 
 interface AuthPageProps {
   onAuthenticated: (user: UserProfile) => void
+  onContinueAsGuest?: () => void
 }
 
 function CrystalLogoSVG({
@@ -91,7 +92,7 @@ function CrystalLogoSVG({
   )
 }
 
-export function AuthPage({ onAuthenticated }: AuthPageProps) {
+export function AuthPage({ onAuthenticated, onContinueAsGuest }: AuthPageProps) {
   const [mode, setMode] = useState<'register' | 'login'>('register')
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
@@ -537,15 +538,27 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
               paddingTop: 12,
               borderTop: '1px solid rgba(255,255,255,0.08)',
               display: 'flex',
+              flexDirection: 'column',
               alignItems: 'center',
-              justifyContent: 'center',
-              gap: 8,
+              gap: 10,
               fontSize: 12,
               color: '#94A3B8',
             }}
           >
-            <ShieldCheck size={15} color="#2DD4BF" />
-            <span>Connexion sécurisée via ENT Universitaire</span>
+            {onContinueAsGuest && (
+              <button
+                type="button"
+                className="btn btn-sm"
+                style={{ width: '100%', justifyContent: 'center' }}
+                onClick={onContinueAsGuest}
+              >
+                ← Continuer sans compte (Accès libre)
+              </button>
+            )}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <ShieldCheck size={15} color="#2DD4BF" />
+              <span>Connexion sécurisée via ENT Universitaire</span>
+            </div>
           </div>
         </div>
       </div>
