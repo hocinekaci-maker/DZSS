@@ -217,12 +217,17 @@ export function FormulationPage({
     if (!file) return
     try {
       const content = await file.text()
+      const isCsv = file.name.toLowerCase().endsWith('.csv')
       let imported: LPProblemInput
-      try {
+      if (isCsv) {
         imported = parseCsvOrTextModel(content)
-      } catch {
-        const parsed = await simplexApi.parseText(content)
-        imported = parsed.problem
+      } else {
+        try {
+          imported = parseCsvOrTextModel(content)
+        } catch {
+          const parsed = await simplexApi.parseText(content)
+          imported = parsed.problem
+        }
       }
       onChangeProblem(imported)
       setLocalValidationError(null)
@@ -276,6 +281,24 @@ export function FormulationPage({
       `Modèle aléatoire généré automatiquement : ${nv} variables, ${mc} contraintes (réalisable à l'origine).`,
     )
     setShowImportPanel(false)
+  }
+
+  const handleResetProblem = () => {
+    onChangeProblem({
+      optimization_type: 'max',
+      objective_coefficients: [0, 0],
+      variable_names: ['x1', 'x2'],
+      variable_restrictions: ['non_negative', 'non_negative'],
+      constraints: [
+        { coefficients: [0, 0], operator: '<=', rhs: 0, name: 'C1' },
+        { coefficients: [0, 0], operator: '<=', rhs: 0, name: 'C2' },
+      ],
+      epsilon: 1e-9,
+      max_iterations: 1000,
+      anti_cycling_rule: 'dantzig_bland',
+    })
+    setLocalValidationError(null)
+    setImportNotice('Modèle réinitialisé (2 variables, 2 contraintes).')
   }
 
   const addConstraint = () => {
@@ -606,6 +629,15 @@ export function FormulationPage({
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
             <button
               type="button"
+              className="btn"
+              disabled={loading}
+              onClick={handleResetProblem}
+              title="Réinitialiser les variables et contraintes"
+            >
+              <Trash2 size={15} /> Réinitialiser
+            </button>
+            <button
+              type="button"
               className="btn btn-primary"
               disabled={loading}
               onClick={() => {
@@ -658,15 +690,21 @@ export function FormulationPage({
             />
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'flex-end' }}>
-            <button
-              type="button"
-              className="btn"
+          <div>
+            <label style={{ display: 'block', fontSize: 12.5, fontWeight: 600, marginBottom: 6 }}>
+              Méthode de résolution
+            </label>
+            <select
+              className="select"
               style={{ width: '100%' }}
-              onClick={() => setShowAdvanced((s) => !s)}
+              defaultValue="auto"
+              aria-label="Méthode de résolution"
             >
-              {showAdvanced ? 'Masquer options avancées (ε, Bland)' : 'Options avancées (ε, anti-cyclage)'}
-            </button>
+              <option value="auto">Automatique (recommandé)</option>
+              <option value="classic">Simplexe classique</option>
+              <option value="big_m">Grand M symbolique</option>
+              <option value="two_phase">Deux phases (Phase I &amp; II)</option>
+            </select>
           </div>
         </div>
 
