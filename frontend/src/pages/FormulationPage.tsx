@@ -68,60 +68,71 @@ function parseCsvOrTextModel(rawText: string): LPProblemInput {
       .map((s) => s.trim().replace(/^"|"$/g, ''))
       .filter((s, idx, arr) => !(s === '' && idx === arr.length - 1))
 
-  // Ignorer une éventuelle ligne d'en-tête textuelle (ex: Variable, x1, x2, ...)
-  let startIdx = 0
-  const firstRowTokens = splitRow(lines[0])
-  const numericCount = firstRowTokens.filter((t) => t !== '' && Number.isFinite(Number(t.replace(',', '.')))).length
-  if (numericCount === 0 && lines.length >= 3) {
-    startIdx = 1
+  // Ignorer les lignes d'en-tête purement textuelles
+  const parsedRows = lines.map(splitRow)
+  const isOp = (t: string) => {
+    const n = t.replace('≤', '<=').replace('≥', '>=')
+    return n === '<=' || n === '>=' || n === '='
+  }
+  const toNum = (t: string) => {
+    const s = t.replace(',', '.').trim()
+    if (s === '') return NaN
+    return Number(s)
   }
 
-  const objTokens = splitRow(lines[startIdx]).filter((t) => t !== '')
   let optType: 'max' | 'min' = 'max'
-  const objJoined = objTokens.slice(0, 3).join(' ').toLowerCase()
-  if (objJoined.includes('min')) {
-    optType = 'min'
-  }
+  let objCoefs: number[] | null = null
+  const constraints: ConstraintInput[] = []
 
-  // Extraire tous les coefficients numériques de la ligne objectif (en ignorant labels/opérateurs/tirets)
-  const objCoefs: number[] = []
-  for (const tok of objTokens) {
-    const cleanedTok = tok.replace(',', '.')
-    if (cleanedTok !== '' && Number.isFinite(Number(cleanedTok))) {
-      objCoefs.push(Number(cleanedTok))
+  for (let r = 0; r < parsedRows.length; r++) {
+    const row = parsedRows[r].filter((t) => t !== '')
+    if (row.length === 0) continue
+
+    const opIdx = row.findIndex(isOp)
+    if (opIdx !== -1) {
+      // Ligne de contrainte : [labels éventuels...] coefs... op rhs
+      const opNorm = row[opIdx].replace('≤', '<=').replace('≥', '>=') as ConstraintOperator
+      const beforeOp = row.slice(0, opIdx)
+      const firstNumIdx = beforeOp.findIndex((t) => Number.isFinite(toNum(t)))
+      if (firstNumIdx === -1) continue
+      const coefs = beforeOp.slice(firstNumIdx).map(toNum)
+      const afterOp = row.slice(opIdx + 1)
+      const rhsToken = afterOp.find((t) => Number.isFinite(toNum(t)))
+      if (coefs.some((v) => !Number.isFinite(v)) || rhsToken === undefined) {
+        throw new Error(`Ligne ${r + 1} : valeurs numériques invalides dans la contrainte.`)
+      }
+      const label = firstNumIdx > 0 ? beforeOp.slice(0, firstNumIdx).join(' ') : `C${constraints.length + 1}`
+      constraints.push({
+        coefficients: coefs,
+        operator: opNorm,
+        rhs: toNum(rhsToken),
+        name: label,
+      })
+    } else if (objCoefs === null) {
+      // Ligne objectif potentielle (ignorer en-tête sans aucun nombre)
+      const nums = row.map(toNum).filter((v) => Number.isFinite(v))
+      if (nums.length === 0) continue
+      const rowJoined = row.slice(0, 3).join(' ').toLowerCase()
+      if (rowJoined.includes('min')) optType = 'min'
+      else if (rowJoined.includes('max')) optType = 'max'
+      objCoefs = nums
     }
   }
-  if (objCoefs.length < 1 || objCoefs.length > 1000) {
+
+  if (!objCoefs || objCoefs.length < 1 || objCoefs.length > 1000) {
     throw new Error('Ligne objectif invalide. Format attendu : max, c1, c2, ..., cn (ou c1, c2, ..., cn).')
+  }
+  if (constraints.length === 0) {
+    throw new Error('Aucune contrainte valide détectée (opérateurs attendus : <=, >=, =).')
   }
 
   const nVars = objCoefs.length
-  const constraints: ConstraintInput[] = []
-
-  for (let i = startIdx + 1; i < lines.length; i++) {
-    const cols = splitRow(lines[i]).filter((t) => t !== '')
-    // Accepter un label optionnel en colonne 0 (ex: C1, ...)
-    const offset = cols.length === nVars + 3 ? 1 : 0
-    if (cols.length < nVars + 2 + offset) {
+  for (let i = 0; i < constraints.length; i++) {
+    if (constraints[i].coefficients.length !== nVars) {
       throw new Error(
-        `Ligne ${i + 1} : attendu ${nVars} coefficients + opérateur (<=, >=, =) + second membre.`,
+        `Contrainte ${i + 1} (${constraints[i].name}) : ${constraints[i].coefficients.length} coefficient(s) trouvé(s), attendu ${nVars}.`,
       )
     }
-    const coefs = cols.slice(offset, offset + nVars).map((v) => Number(v.replace(',', '.')))
-    const opNorm = cols[offset + nVars].replace('≤', '<=').replace('≥', '>=')
-    const rhs = Number(cols[offset + nVars + 1].replace(',', '.'))
-    if (coefs.some((v) => !Number.isFinite(v)) || !Number.isFinite(rhs)) {
-      throw new Error(`Ligne ${i + 1} : valeur numérique invalide.`)
-    }
-    if (opNorm !== '<=' && opNorm !== '>=' && opNorm !== '=') {
-      throw new Error(`Ligne ${i + 1} : opérateur "${opNorm}" invalide (utilisez <=, >= ou =).`)
-    }
-    constraints.push({
-      coefficients: coefs,
-      operator: opNorm,
-      rhs,
-      name: offset === 1 ? cols[0] : `C${constraints.length + 1}`,
-    })
   }
 
   return {
