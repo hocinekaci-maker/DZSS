@@ -51,7 +51,7 @@ const PAGE_TITLES: Record<AppPage, string> = {
 export function App() {
   const [user, setUser] = useState<UserProfile | null>(null)
   const [authChecking, setAuthChecking] = useState(true)
-  const [showAuthModal, setShowAuthModal] = useState(false)
+  const [showAuthModal, setShowAuthModal] = useState(true)
   const [currentPage, setCurrentPage] = useState<AppPage>('dashboard')
   const [theme, setTheme] = useState<'light' | 'dark'>('dark')
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -90,7 +90,10 @@ export function App() {
     }
     simplexApi
       .me()
-      .then((profile) => setUser(profile))
+      .then((profile) => {
+        setUser(profile)
+        setShowAuthModal(false)
+      })
       .catch(() => {
         setStoredToken(null)
         setUser(null)
