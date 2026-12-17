@@ -1,6 +1,7 @@
-import { AlertCircle, CheckCircle2, Clock, FileDown, Layers, Sparkles } from 'lucide-react'
+import { useState } from 'react'
+import { AlertCircle, BookmarkCheck, CheckCircle2, Clock, FileDown, Layers, Sparkles, UserPlus } from 'lucide-react'
 import { SimplexTableauView } from '../components/SimplexTableauView'
-import type { LPProblemInput, SimplexResultResponse } from '../types/simplex'
+import type { LPProblemInput, SimplexResultResponse, UserProfile } from '../types/simplex'
 import { fmtLinearExpr, fmtNum, getStatusBadgeClass } from '../utils/format'
 import { exportResultsPdf } from '../utils/pdfExport'
 
