@@ -285,6 +285,8 @@ export function App() {
               problem={problem}
               solution={solution}
               loading={loading}
+              user={user}
+              onOpenAuth={() => setShowAuthModal(true)}
               onSolve={() => runFullSolve(problem)}
             />
           )}

@@ -112,9 +112,9 @@ function parseCsvOrTextModel(rawText: string): LPProblemInput {
       // Ligne objectif potentielle (ignorer en-tête sans aucun nombre)
       const nums = row.map(toNum).filter((v) => Number.isFinite(v))
       if (nums.length === 0) continue
-      const rowJoined = row.slice(0, 3).join(' ').toLowerCase()
-      if (rowJoined.includes('min')) optType = 'min'
-      else if (rowJoined.includes('max')) optType = 'max'
+      const rowLower = row.map((t) => t.toLowerCase())
+      if (rowLower.some((t) => t === 'min' || t === 'minimiser' || t === 'minimize')) optType = 'min'
+      else if (rowLower.some((t) => t === 'max' || t === 'maximiser' || t === 'maximize')) optType = 'max'
       objCoefs = nums
     }
   }
