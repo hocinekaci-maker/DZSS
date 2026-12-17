@@ -12,7 +12,7 @@ import { FormulationPage } from './pages/FormulationPage'
 import { GraphicalPage } from './pages/GraphicalPage'
 import { ResultsPage } from './pages/ResultsPage'
 import { SolverPage } from './pages/SolverPage'
-import { getStoredToken, setStoredToken, simplexApi } from './services/api'
+import { simplexApi } from './services/api'
 import type {
   AppPage,
   ExampleProblem,
@@ -20,7 +20,6 @@ import type {
   LPProblemInput,
   SimplexResultResponse,
   StandardFormResponse,
-  UserProfile,
 } from './types/simplex'
 
 const DEFAULT_PROBLEM: LPProblemInput = {
@@ -49,9 +48,7 @@ const PAGE_TITLES: Record<AppPage, string> = {
 }
 
 export function App() {
-  const [user, setUser] = useState<UserProfile | null>(null)
-  const [authChecking, setAuthChecking] = useState(true)
-  const [showAuthModal, setShowAuthModal] = useState(true)
+  const [showLanding, setShowLanding] = useState(true)
   const [currentPage, setCurrentPage] = useState<AppPage>('dashboard')
   const [theme, setTheme] = useState<'light' | 'dark'>('dark')
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -82,33 +79,7 @@ export function App() {
       .catch(() => {
         // handled via backendHealthy
       })
-
-    const tok = getStoredToken()
-    if (!tok) {
-      setAuthChecking(false)
-      return
-    }
-    simplexApi
-      .me()
-      .then((profile) => {
-        setUser(profile)
-        setShowAuthModal(false)
-      })
-      .catch(() => {
-        setStoredToken(null)
-        setUser(null)
-      })
-      .finally(() => setAuthChecking(false))
   }, [])
-
-  const handleLogout = () => {
-    setStoredToken(null)
-    setUser(null)
-    setSolution(null)
-    setStandardForm(null)
-    setGraphical(null)
-    setCurrentPage('dashboard')
-  }
 
   const handleProblemChange = (next: LPProblemInput) => {
     setProblem(next)
@@ -158,27 +129,8 @@ export function App() {
     runFullSolve(loaded, 'solver')
   }
 
-  if (authChecking) {
-    return (
-      <div className="auth-shell">
-        <div className="auth-bg-grid" />
-        <div style={{ position: 'relative', zIndex: 2, color: '#ffffff', fontSize: 16, fontWeight: 600 }}>
-          Chargement de SimplexLab…
-        </div>
-      </div>
-    )
-  }
-
-  if (showAuthModal) {
-    return (
-      <AuthPage
-        onAuthenticated={(profile) => {
-          setUser(profile)
-          setShowAuthModal(false)
-        }}
-        onContinueAsGuest={() => setShowAuthModal(false)}
-      />
-    )
+  if (showLanding) {
+    return <AuthPage onEnterSolver={() => setShowLanding(false)} />
   }
 
   const isTwoVar = problem.objective_coefficients.length === 2
@@ -195,9 +147,7 @@ export function App() {
         isTwoVar={isTwoVar}
         mobileOpen={mobileOpen}
         onCloseMobile={() => setMobileOpen(false)}
-        user={user}
-        onOpenAuth={() => setShowAuthModal(true)}
-        onLogout={handleLogout}
+        onBackToLanding={() => setShowLanding(true)}
       />
 
       <div className="main-area">
@@ -285,8 +235,6 @@ export function App() {
               problem={problem}
               solution={solution}
               loading={loading}
-              user={user}
-              onOpenAuth={() => setShowAuthModal(true)}
               onSolve={() => runFullSolve(problem)}
             />
           )}

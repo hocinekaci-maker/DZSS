@@ -4,15 +4,14 @@ import {
   Calculator,
   FilePlus2,
   FolderKanban,
+  Home,
   Info,
   LayoutDashboard,
-  LogOut,
   Moon,
   Sun,
   TrendingUp,
-  UserCircle2,
 } from 'lucide-react'
-import type { AppPage, SolverStatus, UserProfile } from '../types/simplex'
+import type { AppPage, SolverStatus } from '../types/simplex'
 
 interface SidebarProps {
   currentPage: AppPage
@@ -24,9 +23,7 @@ interface SidebarProps {
   isTwoVar: boolean
   mobileOpen: boolean
   onCloseMobile: () => void
-  user: UserProfile | null
-  onOpenAuth: () => void
-  onLogout: () => void
+  onBackToLanding: () => void
 }
 
 const NAV_ITEMS: {
@@ -55,9 +52,7 @@ export function Sidebar({
   isTwoVar,
   mobileOpen,
   onCloseMobile,
-  user,
-  onOpenAuth,
-  onLogout,
+  onBackToLanding,
 }: SidebarProps) {
   const handleSelect = (page: AppPage) => {
     onNavigate(page)
@@ -142,40 +137,17 @@ export function Sidebar({
       </nav>
 
       <div className="sidebar-footer">
-        {user ? (
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 10,
-              padding: '8px 10px',
-              borderRadius: 8,
-              backgroundColor: 'rgba(255, 255, 255, 0.06)',
-            }}
-          >
-            <UserCircle2 size={22} color="#38bdf8" style={{ flexShrink: 0 }} />
-            <div style={{ minWidth: 0, flex: 1 }}>
-              <div style={{ fontSize: 12.5, fontWeight: 600, color: '#f8fafc', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                {user.full_name}
-              </div>
-              <div style={{ fontSize: 11, color: '#94a3b8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                {user.email}
-              </div>
-            </div>
-          </div>
-        ) : (
-          <button
-            type="button"
-            className="btn btn-sm btn-primary"
-            style={{ width: '100%' }}
-            onClick={() => {
-              onCloseMobile()
-              onOpenAuth()
-            }}
-          >
-            <UserCircle2 size={15} /> Se connecter / Créer un compte
-          </button>
-        )}
+        <button
+          type="button"
+          className="nav-item"
+          onClick={() => {
+            onCloseMobile()
+            onBackToLanding()
+          }}
+        >
+          <Home size={17} />
+          <span>Page d&apos;accueil</span>
+        </button>
 
         <button
           type="button"
@@ -186,18 +158,6 @@ export function Sidebar({
           {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
           <span>{theme === 'light' ? 'Mode sombre' : 'Mode clair'}</span>
         </button>
-
-        {user && (
-          <button
-            type="button"
-            className="nav-item"
-            onClick={onLogout}
-            style={{ color: '#fca5a5' }}
-          >
-            <LogOut size={17} />
-            <span>Déconnexion</span>
-          </button>
-        )}
       </div>
     </aside>
   )

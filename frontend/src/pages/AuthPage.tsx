@@ -1,26 +1,19 @@
-import { useState, type FormEvent } from 'react'
+import { useState } from 'react'
 import {
-  AlertCircle,
   ArrowRight,
   ArrowUpRight,
   Cpu,
   FileText,
   Grid3X3,
-  Lock,
-  Mail,
   Menu,
   ShieldCheck,
   Sparkles,
   Triangle,
-  User,
   X,
 } from 'lucide-react'
-import { setStoredToken, simplexApi } from '../services/api'
-import type { UserProfile } from '../types/simplex'
 
 interface AuthPageProps {
-  onAuthenticated: (user: UserProfile) => void
-  onContinueAsGuest?: () => void
+  onEnterSolver: () => void
 }
 
 function CrystalLogoSVG({
@@ -92,33 +85,9 @@ function CrystalLogoSVG({
   )
 }
 
-export function AuthPage({ onAuthenticated, onContinueAsGuest }: AuthPageProps) {
-  const [mode, setMode] = useState<'register' | 'login'>('register')
-  const [fullName, setFullName] = useState('')
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+export function AuthPage({ onEnterSolver }: AuthPageProps) {
   const [lang, setLang] = useState<'FR' | 'EN'>('FR')
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
-
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault()
-    setError(null)
-    setLoading(true)
-    try {
-      const res =
-        mode === 'register'
-          ? await simplexApi.register(fullName, email, password)
-          : await simplexApi.login(email, password)
-      setStoredToken(res.access_token)
-      onAuthenticated(res.user)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Erreur lors de la connexion.')
-    } finally {
-      setLoading(false)
-    }
-  }
 
   return (
     <div className="auth-shell dzss-auth-shell">
@@ -224,7 +193,7 @@ export function AuthPage({ onAuthenticated, onContinueAsGuest }: AuthPageProps) 
             <button
               key={item}
               type="button"
-              onClick={() => setMode('login')}
+              onClick={() => onEnterSolver()}
               style={{ background: 'none', border: 'none', color: 'inherit', font: 'inherit', cursor: 'pointer', padding: 0 }}
             >
               {item}
@@ -281,8 +250,8 @@ export function AuthPage({ onAuthenticated, onContinueAsGuest }: AuthPageProps) 
               type="button"
               className="dzss-mobile-menu-item"
               onClick={() => {
-                setMode('login')
                 setMobileNavOpen(false)
+                onEnterSolver()
               }}
             >
               {item}
@@ -382,183 +351,51 @@ export function AuthPage({ onAuthenticated, onContinueAsGuest }: AuthPageProps) 
           <CrystalLogoSVG className="dzss-crystal-svg" showReflection={true} />
         </div>
 
-        {/* Right Auth Card */}
+        {/* Right Direct Solver Access Card */}
         <div className="auth-card dzss-auth-card">
-          <div className="segmented" style={{ width: '100%', marginBottom: 20 }}>
-            <button
-              type="button"
-              className={`segmented-btn ${mode === 'register' ? 'active' : ''}`}
-              style={{ flex: 1 }}
-              onClick={() => {
-                setMode('register')
-                setError(null)
-              }}
-            >
-              Créer un compte
-            </button>
-            <button
-              type="button"
-              className={`segmented-btn ${mode === 'login' ? 'active' : ''}`}
-              style={{ flex: 1 }}
-              onClick={() => {
-                setMode('login')
-                setError(null)
-              }}
-            >
-              Se connecter
-            </button>
+          <div className="dzss-pill-badge" style={{ marginBottom: 14 }}>
+            <Sparkles size={13} color="#2DD4BF" />
+            <span>{lang === 'FR' ? 'Accès Libre · Sans Inscription' : 'Open Access · No Sign-up'}</span>
           </div>
 
-          <h2 style={{ margin: '0 0 6px', fontSize: 21, color: '#F8FAFC' }}>
-            {mode === 'register' ? 'Rejoindre SimplexLab DZSS' : 'Connexion à votre espace'}
+          <h2 style={{ margin: '0 0 8px', fontSize: 22, color: '#F8FAFC' }}>
+            {lang === 'FR' ? 'Accéder au Solveur DZSS' : 'Access DZSS Solver'}
           </h2>
-          <p style={{ margin: '0 0 18px', fontSize: 13.5, color: '#94A3B8' }}>
-            {mode === 'register'
-              ? 'Créez votre compte étudiant ou enseignant pour accéder au solveur.'
-              : 'Connectez-vous pour retrouver l’atelier d’optimisation linéaire.'}
+          <p style={{ margin: '0 0 20px', fontSize: 13.5, color: '#94A3B8', lineHeight: 1.55 }}>
+            {lang === 'FR'
+              ? 'Lancez directement l’atelier d’optimisation linéaire : saisie jusqu’à 1000 variables, import CSV, méthode du simplexe en 2 phases, graphique 2D et export PDF.'
+              : 'Launch the linear optimization workspace directly: up to 1000 variables, CSV import, Two-Phase Simplex, 2D plot, and PDF export.'}
           </p>
 
-          {error && (
-            <div className="alert alert-danger" style={{ marginBottom: 14 }}>
-              <AlertCircle size={17} style={{ flexShrink: 0, marginTop: 1 }} />
-              <div>{error}</div>
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            {mode === 'register' && (
-              <div>
-                <label style={{ display: 'block', fontSize: 12.5, fontWeight: 600, marginBottom: 6, color: '#CBD5E1' }}>
-                  Nom complet
-                </label>
-                <div style={{ position: 'relative' }}>
-                  <User
-                    size={16}
-                    color="#64748B"
-                    style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)' }}
-                  />
-                  <input
-                    type="text"
-                    required
-                    minLength={2}
-                    className="input"
-                    style={{ width: '100%', paddingLeft: 38, height: 42 }}
-                    placeholder="Ex: Ahmed Benali"
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                  />
-                </div>
-              </div>
-            )}
-
-            <div>
-              <label style={{ display: 'block', fontSize: 12.5, fontWeight: 600, marginBottom: 6, color: '#CBD5E1' }}>
-                Adresse e-mail
-              </label>
-              <div style={{ position: 'relative' }}>
-                <Mail
-                  size={16}
-                  color="#64748B"
-                  style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)' }}
-                />
-                <input
-                  type="email"
-                  required
-                  className="input"
-                  style={{ width: '100%', paddingLeft: 38, height: 42 }}
-                  placeholder="etudiant@universite.edu"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-              </div>
-            </div>
-
-            <div>
-              <label style={{ display: 'block', fontSize: 12.5, fontWeight: 600, marginBottom: 6, color: '#CBD5E1' }}>
-                Mot de passe
-              </label>
-              <div style={{ position: 'relative' }}>
-                <Lock
-                  size={16}
-                  color="#64748B"
-                  style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)' }}
-                />
-                <input
-                  type="password"
-                  required
-                  minLength={6}
-                  className="input"
-                  style={{ width: '100%', paddingLeft: 38, height: 42 }}
-                  placeholder="Minimum 6 caractères"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              className="btn dzss-cta-btn"
-              disabled={loading}
-              style={{ height: 46, marginTop: 4, fontSize: 15, fontWeight: 700 }}
-            >
-              {loading
-                ? 'Traitement…'
-                : mode === 'register'
-                  ? 'Créer mon compte et accéder au solveur'
-                  : 'Se connecter au solveur'}
-              <ArrowRight size={17} />
-            </button>
-          </form>
-
-          <div style={{ textAlign: 'center', marginTop: 14, fontSize: 12.5, color: '#94A3B8' }}>
-            {mode === 'register' ? 'Déjà inscrit ? ' : 'Pas encore de compte ? '}
-            <button
-              type="button"
-              onClick={() => {
-                setMode(mode === 'register' ? 'login' : 'register')
-                setError(null)
-              }}
-              style={{
-                background: 'none',
-                border: 'none',
-                color: '#38BDF8',
-                cursor: 'pointer',
-                fontWeight: 600,
-                padding: 0,
-              }}
-            >
-              {mode === 'register' ? 'Se connecter' : 'Créer un compte'}
-            </button>
-          </div>
+          <button
+            type="button"
+            className="btn dzss-cta-btn"
+            onClick={onEnterSolver}
+            style={{ width: '100%', height: 48, fontSize: 15.5, fontWeight: 700, justifyContent: 'center' }}
+          >
+            {lang === 'FR' ? 'Ouvrir le Solveur Simplexe' : 'Open Simplex Solver'}
+            <ArrowRight size={18} />
+          </button>
 
           <div
             style={{
-              marginTop: 16,
-              paddingTop: 12,
+              marginTop: 20,
+              paddingTop: 14,
               borderTop: '1px solid rgba(255,255,255,0.08)',
               display: 'flex',
-              flexDirection: 'column',
               alignItems: 'center',
-              gap: 10,
+              justifyContent: 'center',
+              gap: 8,
               fontSize: 12,
               color: '#94A3B8',
             }}
           >
-            {onContinueAsGuest && (
-              <button
-                type="button"
-                className="btn btn-sm"
-                style={{ width: '100%', justifyContent: 'center' }}
-                onClick={onContinueAsGuest}
-              >
-                ← Continuer sans compte (Accès libre)
-              </button>
-            )}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <ShieldCheck size={15} color="#2DD4BF" />
-              <span>Connexion sécurisée via ENT Universitaire</span>
-            </div>
+            <ShieldCheck size={15} color="#2DD4BF" />
+            <span>
+              {lang === 'FR'
+                ? 'Plateforme Académique DZSS · Consultation directe'
+                : 'DZSS Academic Platform · Direct Visitor Access'}
+            </span>
           </div>
         </div>
       </div>

@@ -1,7 +1,6 @@
-import { useState } from 'react'
-import { AlertCircle, BookmarkCheck, CheckCircle2, Clock, FileDown, Layers, Sparkles, UserPlus } from 'lucide-react'
+import { AlertCircle, CheckCircle2, Clock, FileDown, Layers, Sparkles } from 'lucide-react'
 import { SimplexTableauView } from '../components/SimplexTableauView'
-import type { LPProblemInput, SimplexResultResponse, UserProfile } from '../types/simplex'
+import type { LPProblemInput, SimplexResultResponse } from '../types/simplex'
 import { fmtLinearExpr, fmtNum, getStatusBadgeClass } from '../utils/format'
 import { exportResultsPdf } from '../utils/pdfExport'
 
@@ -9,29 +8,10 @@ interface ResultsPageProps {
   problem: LPProblemInput
   solution: SimplexResultResponse | null
   loading: boolean
-  user: UserProfile | null
-  onOpenAuth: () => void
   onSolve: () => void
 }
 
-export function ResultsPage({ problem, solution, loading, user, onOpenAuth, onSolve }: ResultsPageProps) {
-  const [savedNotice, setSavedNotice] = useState<string | null>(null)
-
-  const handleSaveToAccount = () => {
-    if (!user || !solution) return
-    const key = `dzss_saved_works_${user.email}`
-    const existing = JSON.parse(window.localStorage.getItem(key) || '[]') as unknown[]
-    const entry = {
-      id: Date.now(),
-      date: new Date().toLocaleString('fr-FR'),
-      status: solution.status_label_fr,
-      z: solution.optimal_objective_value,
-      nVars: problem.objective_coefficients.length,
-      nCons: problem.constraints.length,
-    }
-    window.localStorage.setItem(key, JSON.stringify([entry, ...existing].slice(0, 20)))
-    setSavedNotice(`Travail enregistré dans votre compte (${user.email}).`)
-  }
+export function ResultsPage({ problem, solution, loading, onSolve }: ResultsPageProps) {
   if (!solution) {
     return (
       <div className="card" style={{ textAlign: 'center', padding: '44px 24px' }}>
@@ -102,23 +82,8 @@ export function ResultsPage({ problem, solution, loading, user, onOpenAuth, onSo
             <div className="badge badge-info">
               <Clock size={13} /> {fmtNum(solution.execution_time_ms, 2)} ms
             </div>
-            {user ? (
-              <button type="button" className="btn btn-sm btn-primary" onClick={handleSaveToAccount}>
-                <BookmarkCheck size={14} /> Enregistrer dans mon compte
-              </button>
-            ) : (
-              <button type="button" className="btn btn-sm btn-primary" onClick={onOpenAuth}>
-                <UserPlus size={14} /> Créer un compte / Enregistrer
-              </button>
-            )}
           </div>
         </div>
-
-        {savedNotice && (
-          <div className="alert alert-success" style={{ marginBottom: 12 }}>
-            <div>{savedNotice}</div>
-          </div>
-        )}
 
         {!hasOptimal && (
           <div className="alert alert-warning">
